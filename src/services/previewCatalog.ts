@@ -1,5 +1,5 @@
 import { bestsellers, productsByCategory } from '../data.js'
-import type { StoreProduct, StoreProductCategory } from '../types/shopify.js'
+import type { StoreProduct, StoreProductCategory } from '../types/commerce.js'
 
 function parsePreviewPrice(value: string): string {
   const amount = Number(value.replace(/[^\d.]/g, ''))
@@ -18,8 +18,17 @@ function mapPreviewProduct(product: {
   specs: StoreProduct['specs']
 }): StoreProduct {
   const amount = parsePreviewPrice(product.price)
-  const price = { amount, currencyCode: 'INR' }
+  const price = { amount, currencyCode: 'INR' as const }
   const image = { url: product.image, altText: product.name }
+  const images = [{
+    id: `preview:image:${product.id}`,
+    url: product.image,
+    altText: product.name,
+    width: null,
+    height: null,
+    srcSet: '',
+    position: 0,
+  }]
 
   return {
     id: `preview:${product.id}`,
@@ -32,6 +41,7 @@ function mapPreviewProduct(product: {
     vendor: 'Mausam Artwork',
     availableForSale: true,
     image,
+    images,
     priceRange: { min: price, max: price },
     variants: [
       {
@@ -39,6 +49,7 @@ function mapPreviewProduct(product: {
         title: 'Standard',
         sku: null,
         availableForSale: true,
+        availableQuantity: 99,
         price,
         selectedOptions: [],
       },
@@ -48,14 +59,13 @@ function mapPreviewProduct(product: {
 }
 
 export const previewProducts: StoreProduct[] = [
-  ...productsByCategory.candles,
-  ...productsByCategory.bouquets,
+  ...Object.values(productsByCategory).flat(),
 ].map(mapPreviewProduct)
 
 export const previewFeaturedProducts: StoreProduct[] = bestsellers.flatMap((item) => {
   const matchingProduct = previewProducts.find((product) => product.image?.url === item.image)
   const amount = parsePreviewPrice(item.price)
-  const price = { amount, currencyCode: 'INR' }
+  const price = { amount, currencyCode: 'INR' as const }
 
   if (matchingProduct) {
     return [

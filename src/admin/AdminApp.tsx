@@ -1,15 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { HomepageContent } from '../types/shopify'
+import type { HomepageContent } from '../types/commerce'
 import AdminContentEditor from './AdminContentEditor'
 import { AdminApiError, adminApi } from './adminApi'
 import { cloneHomepageContent, DEFAULT_HOMEPAGE_CONTENT } from './adminTypes'
+import CatalogueImportPanel from './CatalogueImportPanel'
+import ProductsPanel from './ProductsPanel'
+import OrdersPanel from './OrdersPanel'
+import SettingsPanel from './SettingsPanel'
 
 type AdminScreen = 'loading' | 'setup' | 'signed-out' | 'editor' | 'unavailable'
 type SaveState = 'idle' | 'saving' | 'saved' | 'error'
+type AdminTab = 'content' | 'products' | 'orders' | 'settings'
 
-function authErrorFromUrl(): boolean {
-  return typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('auth') === 'error'
-}
+const ADMIN_TABS: Array<{ id: AdminTab; label: string }> = [
+  { id: 'content', label: 'Homepage' },
+  { id: 'products', label: 'Products' },
+  { id: 'orders', label: 'Orders' },
+  { id: 'settings', label: 'Settings' },
+]
 
 function LoadingScreen() {
   return (
@@ -17,7 +25,7 @@ function LoadingScreen() {
       <div className="mb-8 h-8 w-48 animate-pulse rounded-lg bg-beige" />
       <div className="mb-4 h-12 animate-pulse rounded-xl bg-beige" />
       <div className="h-80 animate-pulse rounded-2xl bg-beige" />
-      <span className="sr-only">Loading Shopify admin</span>
+      <span className="sr-only">Loading admin</span>
     </div>
   )
 }
@@ -52,7 +60,9 @@ function StatePanel({
 
 export default function AdminApp() {
   const [screen, setScreen] = useState<AdminScreen>('loading')
+  const [activeTab, setActiveTab] = useState<AdminTab>('content')
   const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [content, setContent] = useState<HomepageContent | null>(null)
   const [contentExists, setContentExists] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -119,10 +129,11 @@ export default function AdminApp() {
     setSigningIn(true)
     setActionError(null)
     try {
-      const authorizationUrl = await adminApi.startSignIn()
-      window.location.assign(authorizationUrl)
+      await adminApi.login(email, password)
+      setPassword('')
+      await loadAdmin()
     } catch (cause) {
-      setActionError(cause instanceof AdminApiError ? cause.message : 'Shopify sign-in could not be started.')
+      setActionError(cause instanceof AdminApiError ? cause.message : 'Admin sign-in could not be completed.')
     } finally {
       setSigningIn(false)
     }
@@ -162,15 +173,13 @@ export default function AdminApp() {
   }
 
   const dirty = Boolean(content && (!baseline || JSON.stringify(content) !== baseline))
-  const authError = authErrorFromUrl()
-
   return (
     <div className="admin-root min-h-[100dvh] bg-cream text-ink">
       <header className="border-b border-border bg-white">
         <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-8">
           <a href="/" className="min-w-0 text-ink no-underline">
             <span className="block truncate font-serif text-xl font-medium">Mausam Artwork</span>
-            <span className="block text-xs text-muted">Storefront content</span>
+            <span className="block text-xs text-muted">Store administration</span>
           </a>
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
             <a href="/" className="hidden min-h-11 items-center px-2 text-sm text-muted underline underline-offset-4 sm:inline-flex">View storefront</a>
@@ -190,27 +199,56 @@ export default function AdminApp() {
 
       {screen === 'setup' && (
         <StatePanel
-          title="Shopify setup is pending"
-          body="This editor is locked until the Shopify app, store domain, HTTPS app URL, staff allowlist, and required Admin API scopes are configured on Netlify. No password or client-side bypass is available."
-          notice="The public storefront remains in preview mode until Shopify is ready."
+          title="Admin setup is pending"
+          body="The site database and first administrator account must be configured before the editor can be used."
+          notice="The public storefront remains in browsing preview mode until commerce services are configured."
         />
       )}
 
       {screen === 'signed-out' && (
-        <StatePanel
-          title="Sign in to manage the storefront"
-          body="Continue with Shopify staff sign-in. Only accounts whose verified email is on the server-side allowlist can edit this content."
-          notice={actionError ?? (authError ? 'Shopify could not complete sign-in. Check your access and try again.' : undefined)}
-          action={() => void signIn()}
-          actionDisabled={signingIn}
-          actionLabel={signingIn ? 'Connecting to Shopify…' : 'Continue with Shopify'}
-        />
+        <main className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-8 sm:py-20">
+          <section className="rounded-2xl border border-border bg-white p-5 sm:p-8">
+            <div className="mb-5 h-1 w-12 bg-gold" />
+            <h1 className="m-0 text-2xl font-medium text-ink sm:text-3xl">Sign in to manage the storefront</h1>
+            <p className="mb-0 mt-3 text-sm leading-6 text-muted">Use an administrator account provisioned by the site owner. Customer registration cannot grant admin access.</p>
+            {actionError && <p className="mt-5 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-900" role="alert">{actionError}</p>}
+            <form className="mt-6 space-y-4" onSubmit={(event) => { event.preventDefault(); void signIn() }}>
+              <label className="block text-sm font-medium text-ink">
+                Email address
+                <input
+                  type="email"
+                  autoComplete="username"
+                  required
+                  maxLength={320}
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  className="mt-1.5 min-h-12 w-full rounded-lg border border-border bg-cream px-3 text-base text-ink outline-none focus:border-gold"
+                />
+              </label>
+              <label className="block text-sm font-medium text-ink">
+                Password
+                <input
+                  type="password"
+                  autoComplete="current-password"
+                  required
+                  maxLength={1024}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  className="mt-1.5 min-h-12 w-full rounded-lg border border-border bg-cream px-3 text-base text-ink outline-none focus:border-gold"
+                />
+              </label>
+              <button type="submit" disabled={signingIn} className="admin-primary-button min-h-12 w-full disabled:opacity-60">
+                {signingIn ? 'Signing in…' : 'Sign in'}
+              </button>
+            </form>
+          </section>
+        </main>
       )}
 
       {screen === 'unavailable' && (
         <StatePanel
           title="Admin could not be loaded"
-          body="The Shopify session or content service could not be verified. Your current sign-in has not been removed. Try again in a moment."
+          body="The admin session or content service could not be verified. Your current sign-in has not been removed. Try again in a moment."
           notice={loadError ?? undefined}
           action={retryLoadAdmin}
           actionLabel="Try again"
@@ -222,41 +260,53 @@ export default function AdminApp() {
           <main className="mx-auto w-full max-w-6xl px-4 pb-32 pt-6 sm:px-8 sm:pb-28 sm:pt-10">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="mb-1 mt-0 text-xs font-medium uppercase tracking-[0.14em] text-muted">Homepage</p>
-                <h1 className="m-0 text-2xl font-medium text-ink sm:text-3xl">Content and merchandising</h1>
-                <p className="mb-0 mt-2 max-w-2xl text-sm leading-6 text-muted">Edit the fixed storefront sections and choose which Shopify products appear in the featured row.</p>
+                <p className="mb-1 mt-0 text-xs font-medium uppercase tracking-[0.14em] text-muted">Mausam Artwork · Admin</p>
+                <h1 className="m-0 text-2xl font-medium text-ink sm:text-3xl">{ADMIN_TABS.find((tab) => tab.id === activeTab)?.label}</h1>
+                <p className="mb-0 mt-2 max-w-2xl text-sm leading-6 text-muted">Manage site content, catalogue, orders, and checkout settings.</p>
               </div>
-              <span className="text-sm text-muted">{contentExists ? 'Shopify content' : 'Initial content draft'}</span>
+              {activeTab === 'content' && <span className="text-sm text-muted">{contentExists ? 'Saved site content' : 'Initial content draft'}</span>}
             </div>
 
-            {!contentExists && (
+            <nav aria-label="Admin sections" className="-mx-1 mb-6 flex flex-wrap gap-2 px-1 pb-2">
+              {ADMIN_TABS.map((tab) => <button key={tab.id} type="button" aria-pressed={activeTab === tab.id} onClick={() => setActiveTab(tab.id)} className={`min-h-11 shrink-0 border px-4 text-sm font-medium transition ${activeTab === tab.id ? 'border-ink bg-ink text-cream' : 'border-border bg-white text-ink hover:border-gold'}`}>{tab.label}</button>)}
+            </nav>
+
+            {activeTab === 'content' && !contentExists && (
               <p className="mb-5 rounded-xl border border-border bg-white px-4 py-3 text-sm leading-6 text-muted" role="status">
-                The homepage record does not exist in Shopify yet. This draft is prefilled with the current preview copy. Saving it will create the first record; uploaded images and featured products are added separately.
+                The homepage record does not exist yet. This draft is prefilled with the current site copy. Saving it will create the first database record; images and featured products are managed separately.
               </p>
             )}
-            {actionError && <p className="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">{actionError}</p>}
-            {loadError && <p className="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">{loadError}</p>}
-            <AdminContentEditor
-              value={content}
-              onChange={(next) => {
-                contentRevision.current += 1
-                setContent(next)
-                if (saveState === 'saved' || saveState === 'error') setSaveState('idle')
-                setActionError(null)
-              }}
-            />
+            {activeTab === 'content' && <>
+              {actionError && <p className="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">{actionError}</p>}
+              {loadError && <p className="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">{loadError}</p>}
+              <AdminContentEditor
+                value={content}
+                onChange={(next) => {
+                  contentRevision.current += 1
+                  setContent(next)
+                  if (saveState === 'saved' || saveState === 'error') setSaveState('idle')
+                  setActionError(null)
+                }}
+              />
+            </>}
+            {activeTab === 'products' && <>
+              <CatalogueImportPanel />
+              <ProductsPanel />
+            </>}
+            {activeTab === 'orders' && <OrdersPanel />}
+            {activeTab === 'settings' && <SettingsPanel />}
           </main>
 
-          <div className="admin-savebar fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 shadow-[0_-8px_24px_rgba(30,26,23,0.08)] backdrop-blur-sm">
+          {activeTab === 'content' && <div className="admin-savebar fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 shadow-[0_-8px_24px_rgba(30,26,23,0.08)] backdrop-blur-sm">
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
               <p className="m-0 min-w-0 text-sm text-muted" role={saveState === 'error' ? 'alert' : 'status'}>
-                {saveState === 'saving' ? 'Saving to Shopify…' : saveState === 'saved' ? 'Saved to Shopify.' : saveState === 'error' ? 'Save failed. Your draft is still here.' : dirty ? 'You have unsaved changes.' : 'All changes are saved.'}
+                {saveState === 'saving' ? 'Saving changes…' : saveState === 'saved' ? 'Changes saved.' : saveState === 'error' ? 'Save failed. Your draft is still here.' : dirty ? 'You have unsaved changes.' : 'All changes are saved.'}
               </p>
               <button type="button" onClick={() => void save()} disabled={!dirty || saveState === 'saving'} className="admin-primary-button min-h-11 shrink-0 px-5">
                 {saveState === 'saving' ? 'Saving…' : contentExists ? 'Save changes' : 'Create homepage'}
               </button>
             </div>
-          </div>
+          </div>}
         </>
       )}
     </div>

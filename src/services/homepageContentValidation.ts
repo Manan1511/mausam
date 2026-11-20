@@ -1,4 +1,7 @@
-import type { HomepageContent, StorefrontMedia } from '../types/shopify'
+import type { HomepageContent, StorefrontMedia } from '../types/commerce.js'
+import { ambientMoments } from '../data.js'
+
+const NATIVE_ID_PATTERN = /^[a-f\d]{8}-[a-f\d]{4}-[1-8][a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -31,28 +34,58 @@ function readHref(value: unknown, label: string): string {
   throw new TypeError(`Homepage content contains an unsafe ${label}.`)
 }
 
+function hasSafePathSegments(path: string): boolean {
+  try {
+    const segments = path.split('/').slice(1).map(decodeURIComponent)
+    return segments.every((segment) => segment !== '' && segment !== '.' && segment !== '..' &&
+      !/[\\/?#\0]/.test(segment) && !/^[a-z]:$/i.test(segment) && !containsForbiddenControl(segment))
+  } catch {
+    return false
+  }
+}
+
+function isSafeSupabasePublicImageUrl(imageUrl: string): boolean {
+  try {
+    const url = new URL(imageUrl)
+    if (url.protocol !== 'https:' || !url.hostname || url.username || url.password || url.port || url.search || url.hash) {
+      return false
+    }
+
+    const authorityEnd = imageUrl.indexOf('://') + 3
+    const pathStart = imageUrl.indexOf('/', authorityEnd)
+    if (pathStart < 0) return false
+
+    const [storage, version, object, visibility, bucket, ...objectKey] = imageUrl
+      .slice(pathStart)
+      .split('/')
+      .slice(1)
+      .map(decodeURIComponent)
+
+    // Admin saves also require this ID and URL to match a row in the media library.
+    return storage === 'storage' && version === 'v1' && object === 'object' && visibility === 'public' &&
+      typeof bucket === 'string' && /^[a-z\d][a-z\d._-]{0,62}$/i.test(bucket) &&
+      objectKey.length > 0 && objectKey.every((segment) => segment !== '' && segment !== '.' && segment !== '..' &&
+        !/[\\/?#\0]/.test(segment) && !/^[a-z]:$/i.test(segment) && !containsForbiddenControl(segment))
+  } catch {
+    return false
+  }
+}
+
 function readMedia(value: unknown, label: string): StorefrontMedia | null {
   if (value === null) return null
   if (!isRecord(value)) throw new TypeError(`Homepage content contains an invalid ${label} image.`)
   const id = readText(value.id, `${label} image ID`, 200)
   const imageUrl = readText(value.url, `${label} image URL`, 2048)
   const altText = value.altText === null ? null : readText(value.altText, `${label} image description`, 500)
-  if (!/^gid:\/\/shopify\/MediaImage\/[A-Za-z0-9-]+$/.test(id)) {
+  if (!NATIVE_ID_PATTERN.test(id)) {
     throw new TypeError(`Homepage content contains an invalid ${label} image ID.`)
   }
-  let url: URL
-  try {
-    url = new URL(imageUrl)
-  } catch {
-    throw new TypeError(`Homepage content contains an invalid ${label} image URL.`)
-  }
-  if (
-    url.protocol !== 'https:' || url.username || url.password ||
-    !(url.hostname === 'cdn.shopify.com' || url.hostname.endsWith('.shopify.com') || url.hostname.endsWith('.shopifycdn.net'))
-  ) {
+  const safeLocalPath = /^\/(?:images|uploads)\/[A-Za-z\d._~!$&'()*+,;=:@%/-]+$/.test(imageUrl) &&
+    hasSafePathSegments(imageUrl)
+  if (!safeLocalPath && !isSafeSupabasePublicImageUrl(imageUrl)) {
     throw new TypeError(`Homepage content contains an unsafe ${label} image URL.`)
   }
-  return { id, url: url.href, altText }
+  return { id, url: imageUrl, altText }
 }
 
 function readCopyItems(
@@ -74,36 +107,47 @@ function readCopyItems(
 
 export function validateHomepageContent(value: unknown): HomepageContent | null {
   if (value === null) return null
-  if (!isRecord(value)) throw new TypeError('Shopify returned invalid homepage content.')
+  if (!isRecord(value)) throw new TypeError('The homepage content is invalid.')
   const announcement = value.announcement
   const hero = value.hero
   const gifting = value.gifting
   const craftsmanship = value.craftsmanship
   const editorial = value.editorial
   if (!isRecord(announcement) || !isRecord(hero) || !isRecord(gifting) || !isRecord(craftsmanship) || !isRecord(editorial)) {
-    throw new TypeError('Shopify returned an invalid homepage section.')
+    throw new TypeError('The homepage contains an invalid section.')
   }
-  if (typeof announcement.enabled !== 'boolean') throw new TypeError('Shopify returned an invalid announcement state.')
+  if (typeof announcement.enabled !== 'boolean') throw new TypeError('The homepage announcement state is invalid.')
 
   const featuredProductIds = value.featuredProductIds
   if (
     !Array.isArray(featuredProductIds) || featuredProductIds.length > 20 ||
-    featuredProductIds.some((id) => typeof id !== 'string' || !/^gid:\/\/shopify\/Product\/[A-Za-z0-9-]+$/.test(id)) ||
+    featuredProductIds.some((id) => typeof id !== 'string' || !NATIVE_ID_PATTERN.test(id)) ||
     new Set(featuredProductIds).size !== featuredProductIds.length
   ) {
-    throw new TypeError('Shopify returned an invalid featured-product list.')
+    throw new TypeError('The homepage featured-product list is invalid.')
   }
 
   const moments = editorial.moments
-  if (!Array.isArray(moments) || moments.length !== 4) throw new TypeError('Shopify returned invalid editorial tiles.')
-  const editorialMoments = moments.map((moment) => {
-    if (!isRecord(moment)) throw new TypeError('Shopify returned an invalid editorial tile.')
+  if (!Array.isArray(moments) || moments.length !== 4) throw new TypeError('The homepage editorial tiles are invalid.')
+  const editorialMoments = moments.map((moment, index) => {
+    if (!isRecord(moment)) throw new TypeError('The homepage contains an invalid editorial tile.')
+    const productHandle = moment.productHandle == null
+      ? ambientMoments[index]?.productHandle ?? ''
+      : readText(moment.productHandle, 'editorial product handle', 200).trim()
+    if (!productHandle) throw new TypeError('Homepage content contains an invalid editorial product handle.')
     return {
       label: readText(moment.label, 'editorial label', 120),
       tag: readText(moment.tag, 'editorial tag', 100),
       image: readMedia(moment.image, 'editorial'),
+      productHandle,
     }
   })
+
+  const configuredGiftingHref = readHref(gifting.ctaHref, 'gifting CTA link')
+  const giftingSectionHref = configuredGiftingHref.toLowerCase()
+  const giftingCtaHref = ['#offerings', '#gifting', '/#offerings', '/#gifting'].includes(giftingSectionHref)
+    ? '/gifting'
+    : configuredGiftingHref
 
   return {
     announcement: {
@@ -126,7 +170,7 @@ export function validateHomepageContent(value: unknown): HomepageContent | null 
       title: readText(gifting.title, 'gifting title', 280),
       body: readText(gifting.body, 'gifting body', 1600),
       ctaLabel: readText(gifting.ctaLabel, 'gifting CTA label', 80),
-      ctaHref: readHref(gifting.ctaHref, 'gifting CTA link'),
+      ctaHref: giftingCtaHref,
       secondaryCtaLabel: readText(gifting.secondaryCtaLabel, 'secondary gifting CTA label', 80),
       secondaryCtaHref: readHref(gifting.secondaryCtaHref, 'secondary gifting CTA link'),
       image: readMedia(gifting.image, 'gifting'),

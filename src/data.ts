@@ -1,6 +1,8 @@
+import type { StoreProductCategory } from './types/commerce.js'
+
 export const DEFAULT_CURRENCY = '₹'
 
-export type ProductCategory = 'candles' | 'bouquets'
+export type ProductCategory = StoreProductCategory
 
 export interface CategoryInfo {
   id: ProductCategory
@@ -302,6 +304,8 @@ export const productsByCategory: Record<ProductCategory, ProductItem[]> = {
       },
     },
   ],
+  diffusers: [],
+  'home-decor': [],
 }
 
 export interface Bestseller {
@@ -441,11 +445,12 @@ export interface EditorialMoment {
   image: string
   label: string
   tag: string
+  productHandle: string
 }
 
 export const ambientMoments: EditorialMoment[] = [
-  { image: '/images/products/editorial-bedside.webp', label: 'Golden Hour Bedside', tag: 'Sculptural Glow' },
-  { image: '/images/products/editorial-dinner.webp', label: 'Festive Dining Setting', tag: 'Urli & Taper Styling' },
-  { image: '/images/products/editorial-spa.webp', label: 'Sanctuary Spa Moment', tag: 'Botanical Lotus Petals' },
-  { image: '/images/products/editorial-nook.webp', label: 'Reading Nook Dusk', tag: 'Handcrafted Tapers' },
+  { image: '/images/products/editorial-bedside.webp', label: 'Golden Hour Bedside', tag: 'Sculptural Glow', productHandle: 'candle-sculpture-bust' },
+  { image: '/images/products/editorial-dinner.webp', label: 'Festive Dining Setting', tag: 'Urli & Taper Styling', productHandle: 'candle-burgundy-tapers' },
+  { image: '/images/products/editorial-spa.webp', label: 'Sanctuary Spa Moment', tag: 'Botanical Lotus Petals', productHandle: 'candle-lotus-urli' },
+  { image: '/images/products/editorial-nook.webp', label: 'Reading Nook Dusk', tag: 'Handcrafted Tapers', productHandle: 'candle-burgundy-tapers' },
 ]

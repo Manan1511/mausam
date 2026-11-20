@@ -1,5 +1,7 @@
-import { useState } from 'react'
-import type { HomepageContent } from '../types/shopify'
+import { useEffect, useState } from 'react'
+import type { HomepageContent } from '../types/commerce'
+import { AdminApiError, adminApi } from './adminApi'
+import type { AdminProductChoice } from './adminTypes'
 import FeaturedProductsEditor from './FeaturedProductsEditor'
 import MediaPicker from './MediaPicker'
 
@@ -51,6 +53,86 @@ function SectionIntro({ title, description }: { title: string; description: stri
     <div className="mb-6 border-b border-border pb-5">
       <h2 className="m-0 text-xl font-medium text-ink">{title}</h2>
       <p className="mb-0 mt-1 max-w-2xl text-sm leading-6 text-muted">{description}</p>
+    </div>
+  )
+}
+
+function EditorialProductLinks({
+  moments,
+  onChange,
+}: {
+  moments: HomepageContent['editorial']['moments']
+  onChange: (index: number, productHandle: string) => void
+}) {
+  const [products, setProducts] = useState<AdminProductChoice[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let active = true
+    const loadProducts = async () => {
+      setLoading(true)
+      setError(null)
+      const allProducts: AdminProductChoice[] = []
+      const seenCursors = new Set<string>()
+      let cursor: string | null = null
+
+      try {
+        for (let page = 0; page < 100; page += 1) {
+          const result = await adminApi.getProducts(cursor)
+          allProducts.push(...result.products)
+          if (!result.pageInfo.hasNextPage) {
+            if (active) setProducts(allProducts)
+            return
+          }
+          const nextCursor = result.pageInfo.endCursor
+          if (!nextCursor || seenCursors.has(nextCursor)) throw new Error('The product list could not be paginated.')
+          seenCursors.add(nextCursor)
+          cursor = nextCursor
+        }
+        throw new Error('The product list is larger than the admin editor can load at once.')
+      } catch (cause) {
+        if (!active) return
+        setError(cause instanceof AdminApiError ? cause.message : 'Products could not be loaded. Reopen this section and try again.')
+      } finally {
+        if (active) setLoading(false)
+      }
+    }
+
+    void loadProducts()
+    return () => { active = false }
+  }, [])
+
+  return (
+    <div className="space-y-4 border-t border-border pt-5">
+      <div>
+        <h3 className="m-0 text-base font-medium text-ink">Product destinations</h3>
+        <p className="mb-0 mt-1 text-sm leading-6 text-muted">Each editorial image and caption opens its selected product. Only published products are selectable.</p>
+      </div>
+      {error && <p className="m-0 text-sm text-red-700" role="alert">{error}</p>}
+      <div className="grid gap-4 sm:grid-cols-2">
+        {moments.map((moment, index) => {
+          const selectedExists = products.some((product) => product.handle === moment.productHandle)
+          return (
+            <label key={`${moment.label}-${index}`} className="block min-w-0 text-sm font-medium text-ink">
+              <span>{moment.label}</span>
+              <select
+                value={moment.productHandle}
+                disabled={loading || Boolean(error)}
+                onChange={(event) => onChange(index, event.target.value)}
+                className="admin-input mt-1 min-h-11"
+              >
+                {!selectedExists && <option value={moment.productHandle}>{loading ? 'Loading products…' : `Current link (${moment.productHandle})`}</option>}
+                {products.map((product) => (
+                  <option key={product.id} value={product.handle} disabled={product.status !== 'published'}>
+                    {product.title}{product.status !== 'published' ? ` · ${product.status}` : ''}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )
+        })}
+      </div>
     </div>
   )
 }
@@ -181,6 +263,12 @@ export default function AdminContentEditor({ value, onChange }: AdminContentEdit
                   />
                 </div>
               ))}
+              <EditorialProductLinks
+                moments={value.editorial.moments}
+                onChange={(index, productHandle) => update('editorial', {
+                  moments: value.editorial.moments.map((item, itemIndex) => itemIndex === index ? { ...item, productHandle } : item),
+                })}
+              />
             </div>
           </>
         )}

@@ -1,67 +1,55 @@
 import { giftSteps } from '../data'
 import { useStorefrontContent } from '../context/StorefrontContentProvider'
 
+const DEFAULT_GIFT_IMAGE = '/images/products/bouquet-celebration-tag.webp'
+
 export default function GiftingAtelier() {
   const { content, mode } = useStorefrontContent()
   if (mode === 'live' && !content) return null
 
   const gifting = content?.gifting
-  const steps = mode === 'preview'
-    ? giftSteps.map(({ title, description }) => ({ title, description }))
-    : gifting?.steps ?? []
-  const image = mode === 'live' ? gifting?.image : null
+  const steps = mode === 'preview' ? giftSteps : gifting?.steps ?? []
+  const image = gifting?.image?.url ?? DEFAULT_GIFT_IMAGE
+  const imageAlt = gifting?.image?.altText ?? 'A floral keepsake prepared as a gift'
   const eyebrow = gifting?.eyebrow ?? 'The Gifting Atelier'
   const title = gifting?.title ?? 'Thoughtful Keepsakes & Bespoke Gifting'
   const body = gifting?.body ?? 'From birthday surprises and anniversary boxes to wedding favors and festive corporate hampers, each piece is packaged to delight.'
   const primaryLabel = gifting?.ctaLabel ?? 'Explore Gifting Curations'
-  const primaryHref = gifting?.ctaHref ?? '#offerings'
-  const secondaryLabel = mode === 'preview' ? 'WhatsApp Bespoke Inquiry →' : gifting?.secondaryCtaLabel
-  const secondaryHref = mode === 'preview'
-    ? 'https://wa.me/919876543210?text=Hello%20Mausam%20Artwork,%20I%20would%20like%20to%20inquire%20about%20bespoke%20gifting'
-    : gifting?.secondaryCtaHref
+  const configuredPrimaryHref = gifting?.ctaHref ?? '/gifting'
+  const primaryHref = configuredPrimaryHref === '#offerings' ? '/gifting' : configuredPrimaryHref
+  const secondaryLabel = mode === 'preview' ? 'Bespoke gifting' : gifting?.secondaryCtaLabel
+  const configuredSecondaryHref = mode === 'preview' ? undefined : gifting?.secondaryCtaHref
+  const secondaryHref = configuredSecondaryHref?.includes('919876543210') ? undefined : configuredSecondaryHref
 
   return (
-    <div id="gifting" className="scroll-mt-28 bg-cream py-14 md:py-20 px-6 md:px-12 text-center">
-      <div className="max-w-7xl mx-auto">
-        {eyebrow && <div className="text-[11px] tracking-[0.2em] uppercase text-gold mb-2 font-medium">{eyebrow}</div>}
-        <h2 className="font-serif font-medium text-3xl md:text-[40px] m-0 mb-3 max-w-[700px] mx-auto">{title}</h2>
-        {body && <p className="text-xs md:text-sm text-muted font-light max-w-lg mx-auto leading-relaxed mb-10 md:mb-14">{body}</p>}
-        {image && (
-          <div className="max-w-4xl mx-auto mb-8 md:mb-10 aspect-[2.4/1] overflow-hidden bg-beige">
-            <img src={image.url} alt={image.altText ?? title} className="w-full h-full object-cover" loading="lazy" decoding="async" />
-          </div>
-        )}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 max-w-5xl mx-auto mb-12 md:mb-14">
-        {steps.map((step, index) => (
-          <div key={`${step.title}-${index}`} className="group p-4 transition-all duration-300 hover:-translate-y-1">
-            <div className="w-14 h-14 border border-gold rounded-full mx-auto mb-6 flex items-center justify-center font-serif text-xl text-gold group-hover:bg-gold group-hover:text-cream group-hover:shadow-md transition-all duration-300 transform group-hover:scale-110">
-              {index + 1}
-            </div>
-            <h3 className="font-serif text-xl font-medium m-0 mb-2.5 text-ink group-hover:text-gold transition-colors duration-300">
-              {step.title}
-            </h3>
-            <p className="text-[13px] font-light text-muted leading-[1.7] m-0">{step.description}</p>
-          </div>
-        ))}
-      </div>
-        <div className="flex gap-4 sm:gap-6 justify-center flex-wrap">
-          {primaryLabel && primaryHref && (
-            <a href={primaryHref} className="btn-solid bg-ink text-cream px-7 py-3.5 text-xs tracking-[0.12em] uppercase transition-all duration-300 hover:bg-gold hover:shadow-md active:scale-95">
-              {primaryLabel}
-            </a>
+    <section id="gifting" className="scroll-mt-28 bg-white py-14 sm:py-18 lg:py-24">
+      <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
+        <div className="relative min-h-[320px] overflow-hidden bg-[#f0ece6] sm:min-h-[440px] lg:min-h-[640px]">
+          <img src={image} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        </div>
+        <div className="flex flex-col justify-center px-5 py-10 sm:px-10 sm:py-14 lg:px-14 xl:px-20">
+          {eyebrow && <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.15em] text-muted">{eyebrow}</p>}
+          <h2 className="m-0 max-w-[14ch] font-serif text-3xl font-normal leading-[1.04] text-ink sm:text-4xl lg:text-5xl">{title}</h2>
+          {body && <p className="text-pretty mb-0 mt-4 max-w-[56ch] text-sm leading-6 text-[#5d554d] sm:text-base sm:leading-7">{body}</p>}
+          {steps.length > 0 && (
+            <ol className="mt-8 list-none border-t border-border p-0">
+              {steps.map((step, index) => (
+                <li key={`${step.title}-${index}`} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-border py-4 sm:grid-cols-[3rem_1fr]">
+                  <span className="font-serif text-xl text-muted">{String(index + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span className="block font-medium text-ink">{step.title}</span>
+                    <span className="mt-1 block text-xs leading-5 text-muted sm:text-[13px] sm:leading-6">{step.description}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           )}
-          {secondaryLabel && secondaryHref && (
-            <a
-              href={secondaryHref}
-              target={secondaryHref.startsWith('https://') ? '_blank' : undefined}
-              rel={secondaryHref.startsWith('https://') ? 'noopener noreferrer' : undefined}
-              className="btn-outline border border-ink text-ink px-7 py-3.5 text-xs tracking-[0.12em] uppercase transition-all duration-300 hover:bg-ink hover:text-cream active:scale-95"
-            >
-              {secondaryLabel}
-            </a>
-          )}
+          <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+            {primaryLabel && primaryHref && <a href={primaryHref} className="inline-flex min-h-12 items-center bg-ink px-6 text-[11px] font-medium uppercase tracking-[0.1em] text-white hover:bg-[#484139]">{primaryLabel}</a>}
+            {secondaryLabel && secondaryHref && <a href={secondaryHref} target={secondaryHref.startsWith('https://') ? '_blank' : undefined} rel={secondaryHref.startsWith('https://') ? 'noopener noreferrer' : undefined} className="inline-flex min-h-12 items-center border-b border-ink text-[11px] font-medium uppercase tracking-[0.1em] text-ink hover:text-muted">{secondaryLabel}</a>}
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

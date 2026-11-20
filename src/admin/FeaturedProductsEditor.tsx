@@ -24,7 +24,7 @@ export default function FeaturedProductsEditor({ selectedIds, onChange }: Featur
       setProducts((previous) => reset ? result.products : [...previous, ...result.products])
       setPageInfo(result.pageInfo)
     } catch (cause) {
-      setError(cause instanceof AdminApiError ? cause.message : 'Shopify products could not be loaded.')
+      setError(cause instanceof AdminApiError ? cause.message : 'Products could not be loaded.')
     } finally {
       setLoading(false)
     }
@@ -40,7 +40,7 @@ export default function FeaturedProductsEditor({ selectedIds, onChange }: Featur
         setPageInfo(result.pageInfo)
       } catch (cause) {
         if (!active) return
-        setError(cause instanceof AdminApiError ? cause.message : 'Shopify products could not be loaded.')
+        setError(cause instanceof AdminApiError ? cause.message : 'Products could not be loaded.')
       } finally {
         if (active) setLoading(false)
       }
@@ -78,7 +78,7 @@ export default function FeaturedProductsEditor({ selectedIds, onChange }: Featur
           <h3 className="m-0 text-lg font-medium text-ink">Featured products</h3>
           <span className="text-sm text-muted">{selectedIds.length} of 20 selected</span>
         </div>
-        <p className="mb-0 mt-1 text-sm text-muted">Choose active products published to this Shopify storefront, then use the arrows to set their order.</p>
+        <p className="mb-0 mt-1 text-sm text-muted">Choose products for the featured row and set their order. Draft and archived products stay hidden from shoppers until published.</p>
       </div>
 
       <div className="space-y-3">
@@ -90,7 +90,10 @@ export default function FeaturedProductsEditor({ selectedIds, onChange }: Featur
             return (
               <li key={id} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-white p-2.5 sm:p-3">
                 {product?.image ? <img src={product.image.url} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" /> : <div className="h-12 w-12 shrink-0 rounded-lg bg-beige" />}
-                <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{product?.title ?? `Shopify product ${id.slice(-8)}`}</span>
+                <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
+                  {product?.title ?? `Product ${id.slice(-8)}`}
+                  {product && <span className="ml-2 text-[10px] font-normal uppercase tracking-wide text-muted">{product.status}</span>}
+                </span>
                 <div className="flex shrink-0 items-center gap-1">
                   <button type="button" className="admin-icon-button" aria-label={`Move ${product?.title ?? 'product'} up`} disabled={index === 0} onClick={() => move(index, -1)}>Up</button>
                   <button type="button" className="admin-icon-button" aria-label={`Move ${product?.title ?? 'product'} down`} disabled={index === selectedIds.length - 1} onClick={() => move(index, 1)}>Down</button>
@@ -103,10 +106,10 @@ export default function FeaturedProductsEditor({ selectedIds, onChange }: Featur
       </div>
 
       <div className="space-y-3">
-        <label className="block text-sm font-medium text-ink" htmlFor="product-search">Add active products</label>
+        <label className="block text-sm font-medium text-ink" htmlFor="product-search">Products for featured row</label>
         <input id="product-search" value={search} onChange={(event) => setSearch(event.target.value)} className="admin-input" placeholder="Search loaded products" />
         {error && <p className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-900" role="alert">{error}</p>}
-        {loading && products.length === 0 && <p className="py-4 text-sm text-muted" role="status">Loading Shopify products…</p>}
+        {loading && products.length === 0 && <p className="py-4 text-sm text-muted" role="status">Loading products…</p>}
         {!loading && filteredProducts.length === 0 && !error && <p className="py-4 text-sm text-muted">No matching products in the loaded list.</p>}
         <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
           {filteredProducts.map((product) => {
@@ -121,7 +124,10 @@ export default function FeaturedProductsEditor({ selectedIds, onChange }: Featur
                   className="flex min-h-[68px] w-full items-center gap-3 rounded-xl border border-border bg-white p-2.5 text-left transition hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {product.image ? <img src={product.image.url} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" /> : <div className="h-11 w-11 shrink-0 rounded-lg bg-beige" />}
-                  <span className="min-w-0 flex-1 truncate text-sm text-ink">{product.title}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm text-ink">
+                    {product.title}
+                    <span className="ml-2 text-[10px] font-normal uppercase tracking-wide text-muted">{product.status}</span>
+                  </span>
                   <span className="shrink-0 text-xs font-medium text-muted">{selected ? 'Added' : 'Add'}</span>
                 </button>
               </li>

@@ -8,7 +8,7 @@ export default function AnnouncementBar() {
   if (!text) return null
 
   return (
-    <div className="bg-beige text-center px-5 py-2.5 font-sans text-xs tracking-[0.12em] uppercase text-ink border-b border-border">
+    <div className="border-b border-[#e7e1d8] bg-[#f4f1ec] px-4 py-2 text-center font-sans text-xs font-medium tracking-[0.04em] text-[#403a34]">
       {text}
     </div>
   )

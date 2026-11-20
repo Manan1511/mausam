@@ -1,4 +1,5 @@
 import { useStorefrontContent } from '../context/StorefrontContentProvider'
+import { BotanicalBloomMark } from './BotanicalGraphics'
 
 export default function Hero() {
   const { content, mode } = useStorefrontContent()
@@ -12,85 +13,32 @@ export default function Hero() {
   const primaryHref = hero?.primaryCtaHref ?? '#offerings'
   const secondaryLabel = hero?.secondaryCtaLabel ?? 'Bespoke Gifting →'
   const secondaryHref = hero?.secondaryCtaHref ?? '#gifting'
-  const mainImage = mode === 'preview'
-    ? '/images/products/hero-lifestyle.webp'
-    : hero?.image?.url ?? hero?.mobileImage?.url
-  const mobileImage = mode === 'preview' ? mainImage : hero?.mobileImage?.url ?? mainImage
+  const mainImage = hero?.image?.url ?? '/images/products/hero-atelier-products.webp'
+  const mobileImage = hero?.mobileImage?.url ?? mainImage
+  const mainAlt = hero?.image?.altText ?? 'Mausam candles and preserved rose keepsakes arranged in a warm atelier'
 
   return (
-    <div
-      id="collections"
-      className="relative scroll-mt-28 grid grid-cols-1 md:grid-cols-2 min-h-0 md:min-h-[calc(100vh-130px)] md:max-h-[840px] overflow-hidden"
-    >
-      {/* Hero Left: Text Column with Full-Bleed Bouquet Backdrop */}
-      <div className="relative w-full h-full flex flex-col justify-center px-6 py-12 sm:px-8 sm:py-14 md:px-12 lg:px-16 md:py-16 overflow-hidden">
-        {/* Bouquet Backdrop Image & Editorial Scrim */}
-        {mode === 'preview' && (
-          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-            <img
-              src="/images/hero-bouquet-backdrop.webp"
-              alt=""
-              loading="eager"
-              decoding="async"
-              className="w-full h-full object-cover object-bottom opacity-95 transition-transform duration-1000 ease-out"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-cream/95 via-cream/85 to-cream/25" />
-            <div className="absolute inset-0 backdrop-blur-[1.5px]" />
-          </div>
-        )}
-
-        {/* Content Container */}
-        <div className="relative z-10 flex flex-col gap-5 sm:gap-6 md:gap-7 max-w-[540px] mx-auto md:mx-0 w-full animate-fade-in-up">
-          <div className="text-[11px] tracking-[0.22em] uppercase text-gold font-medium">
-            {eyebrow}
-          </div>
-          <h1 className="font-serif font-medium text-[34px] sm:text-[42px] md:text-[52px] lg:text-[56px] leading-[1.08] m-0 text-ink">
+    <section id="collections" aria-label="Mausam Artwork collection" className="scroll-mt-28 overflow-hidden bg-beige">
+      <div className="mx-auto grid max-w-[1440px] md:min-h-[560px] md:grid-cols-2">
+        <div className="flex flex-col items-start justify-center px-6 py-10 sm:px-10 sm:py-14 md:order-1 lg:px-16 lg:py-20">
+          <BotanicalBloomMark className="mb-4 h-8 w-8 text-gold" />
+          {eyebrow && <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">{eyebrow}</p>}
+          <h1 className="m-0 max-w-[12ch] font-serif text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[0.98] text-ink">
             {title}
           </h1>
-          <p className="text-sm sm:text-base leading-[1.75] text-ink/85 font-light max-w-[460px] m-0">
-            {body}
-          </p>
-          <div className="flex flex-wrap gap-4 sm:gap-6 items-center mt-2 pt-1">
-            {primaryLabel && primaryHref && (
-              <a
-                href={primaryHref}
-                className="btn-solid bg-ink text-cream px-7 sm:px-8 py-3.5 sm:py-4 text-xs tracking-[0.12em] uppercase transition-all duration-300 hover:bg-gold hover:shadow-lg active:scale-95"
-              >
-                {primaryLabel}
-              </a>
-            )}
-            {secondaryLabel && secondaryHref && (
-              <a
-                href={secondaryHref}
-                className="text-xs tracking-[0.12em] uppercase border-b border-gold pb-1 text-ink transition-all duration-300 hover:text-gold hover:border-ink"
-              >
-                {secondaryLabel}
-              </a>
-            )}
+          {body && <p className="mb-0 mt-5 max-w-[52ch] text-sm leading-6 text-[#544c44] sm:text-base sm:leading-7">{body}</p>}
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-5">
+            {primaryLabel && primaryHref && <a href={primaryHref} className="inline-flex min-h-12 items-center justify-center bg-ink px-7 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#484139] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">{primaryLabel}</a>}
+            {secondaryLabel && secondaryHref && <a href={secondaryHref} className="inline-flex min-h-12 items-center justify-center border border-ink px-6 text-[11px] font-medium uppercase tracking-[0.1em] text-ink transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">{secondaryLabel}</a>}
           </div>
         </div>
-      </div>
 
-      {/* Hero Right: Artisanal Candles Visual */}
-      <div className="relative overflow-hidden w-full h-[360px] sm:h-[440px] md:h-full min-h-[320px] md:min-h-full bg-beige group">
-        {mainImage && (
-          <picture>
-            {mobileImage && <source srcSet={mobileImage} media="(max-width: 767px)" />}
-            <img
-              src={mainImage}
-              alt={hero?.image?.altText || (mode === 'preview' ? 'Mausam Artwork Artisanal Candles and Bouquets Display' : title)}
-              loading="eager"
-              decoding="async"
-              className="w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105"
-            />
-          </picture>
-        )}
-        {mode === 'preview' && (
-          <div className="absolute bottom-6 left-6 bg-cream/92 backdrop-blur-sm px-4 py-2 text-[11px] tracking-[0.12em] uppercase font-serif text-ink border border-border shadow-xs animate-float-slow">
-            Mausam Atelier Collection
-          </div>
-        )}
+        <picture className="relative order-first block aspect-square w-full sm:aspect-[4/3] md:order-2 md:aspect-auto">
+          {mobileImage && <source srcSet={mobileImage} media="(max-width: 767px)" />}
+          <img src={mainImage} alt={mainAlt} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-center" />
+        </picture>
       </div>
-    </div>
+      <span className="sr-only">Shop handcrafted candles, floral keepsakes and home fragrance.</span>
+    </section>
   )
 }

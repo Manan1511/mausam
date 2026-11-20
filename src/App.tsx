@@ -1,28 +1,63 @@
-import { useState, useEffect, useCallback } from 'react'
+import { lazy, Suspense, useState, useEffect, useCallback } from 'react'
 import AnnouncementBar from './components/AnnouncementBar'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import ProductOfferings from './components/ProductOfferings'
 import Bestsellers from './components/Bestsellers'
+import WorkshopBooking from './components/WorkshopBooking'
 import GiftingAtelier from './components/GiftingAtelier'
 import Craftsmanship from './components/Craftsmanship'
 import Editorial from './components/Editorial'
 import Footer from './components/Footer'
-import Reveal from './components/Reveal'
-import ShopPage from './components/ShopPage'
 import { CartProvider } from './context/CartProvider'
+import { useCart } from './context/cartContextDef'
 import CartDrawer from './components/CartDrawer'
 import CheckoutModal from './components/CheckoutModal'
-import { type ProductCategory } from './data'
-import AdminApp from './admin/AdminApp'
+import { customerRouteForPath } from './account/customerRoutes'
 import { useStorefrontContent } from './context/StorefrontContentProvider'
+import type { PolicyKey } from './components/PolicyPage'
+import LoadingSkeleton from './components/LoadingSkeleton'
+import { parseShopCategoryHash, type ShopCategory } from './components/productGallery'
+const ShopPage = lazy(() => import('./components/ShopPage'))
+const ProductPage = lazy(() => import('./components/ProductPage'))
+const AdminApp = lazy(() => import('./admin/AdminApp'))
+const CustomerApp = lazy(() => import('./account/CustomerApp'))
+const GuestOrderPage = lazy(() => import('./account/GuestOrderPage'))
+const NewsletterUnsubscribePage = lazy(() => import('./newsletter/NewsletterUnsubscribePage'))
+const PolicyPage = lazy(() => import('./components/PolicyPage'))
+const WorkshopPage = lazy(() => import('./components/WorkshopPage'))
 
-export default function App() {
-  const isAdminPath = typeof window !== 'undefined' && /^\/admin(?:\/|$)/.test(window.location.pathname)
-  return isAdminPath ? <AdminApp /> : <StorefrontApp />
+function productHandleFromPath(pathname: string): string | null {
+  if (pathname !== '/products' && !pathname.startsWith('/products/')) return null
+  const match = pathname.match(/^\/products\/([^/]+)\/?$/)
+  if (!match?.[1]) return ''
+  try {
+    return decodeURIComponent(match[1])
+  } catch {
+    return ''
+  }
 }
 
-function StorefrontApp() {
+export default function App() {
+  return <Suspense fallback={<LoadingSkeleton kind="page" label="Loading page" />}><AppRoutes /></Suspense>
+}
+
+function AppRoutes() {
+  const path = typeof window !== 'undefined' ? window.location.pathname : '/'
+  if (/^\/admin(?:\/|$)/.test(path)) return <AdminApp />
+  if (path === '/newsletter/unsubscribe') return <NewsletterUnsubscribePage />
+  if (path === '/order/lookup') return <GuestOrderPage />
+  const policy = path.match(/^\/policies\/(shipping|returns|privacy|terms)$/)?.[1] as PolicyKey | undefined
+  if (policy) return <PolicyPage policy={policy} />
+  if (customerRouteForPath(path)) return <CustomerApp />
+  return <StorefrontApp
+    productHandle={productHandleFromPath(path)}
+    isWorkshopPage={/^\/workshops\/?$/.test(path)}
+    isGiftingPage={/^\/gifting\/?$/.test(path)}
+  />
+}
+
+function StorefrontApp({ productHandle, isWorkshopPage, isGiftingPage }: { productHandle: string | null; isWorkshopPage: boolean; isGiftingPage: boolean }) {
   const [hash, setHash] = useState(() =>
     typeof window !== 'undefined' ? window.location.hash.toLowerCase() : ''
   )
@@ -46,21 +81,24 @@ function StorefrontApp() {
   }, [])
 
   const navigateToHome = useCallback(() => {
-    window.location.hash = ''
+    if (window.location.pathname !== '/') {
+      window.location.assign('/')
+      return
+    }
+    if (window.location.hash) {
+      window.history.pushState(null, '', '/')
+      window.dispatchEvent(new HashChangeEvent('hashchange'))
+    }
     setHash('')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: 'auto' })
   }, [])
 
   const isShop = hash.startsWith('#shop')
-  const shopCategory: 'all' | ProductCategory = hash.includes('candles')
-    ? 'candles'
-    : hash.includes('bouquets')
-    ? 'bouquets'
-    : 'all'
+  const shopCategory: ShopCategory = parseShopCategoryHash(hash)
 
   return (
     <CartProvider>
-      <StorefrontPage isShop={isShop} shopCategory={shopCategory} navigateToHome={navigateToHome} />
+      <StorefrontPage isShop={isShop} shopCategory={shopCategory} productHandle={productHandle} isWorkshopPage={isWorkshopPage} isGiftingPage={isGiftingPage} navigateToHome={navigateToHome} />
     </CartProvider>
   )
 }
@@ -68,27 +106,42 @@ function StorefrontApp() {
 function StorefrontPage({
   isShop,
   shopCategory,
+  productHandle,
+  isWorkshopPage,
+  isGiftingPage,
   navigateToHome,
 }: {
   isShop: boolean
-  shopCategory: 'all' | ProductCategory
+  shopCategory: ShopCategory
+  productHandle: string | null
+  isWorkshopPage: boolean
+  isGiftingPage: boolean
   navigateToHome: () => void
 }) {
   const { contentStatus } = useStorefrontContent()
+  const { status: storefrontStatus } = useCart()
 
   return (
     <div className="bg-cream text-ink min-h-screen flex flex-col justify-between">
+        <a href="#main-content" className="sr-only z-50 bg-ink px-4 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
         <div>
           <AnnouncementBar />
-          <Header />
+          <Header onNavigateHome={navigateToHome} />
 
-          {isShop ? (
+          <div id="main-content" tabIndex={-1}>
+          {isWorkshopPage ? (
+            <WorkshopPage />
+          ) : productHandle !== null ? (
+            <ProductPage handle={productHandle} onNavigateHome={navigateToHome} />
+          ) : isShop || isGiftingPage ? (
             <ShopPage
-              category={shopCategory}
+              category={isGiftingPage ? 'all' : shopCategory}
+              isGiftingPage={isGiftingPage}
               onNavigateHome={navigateToHome}
             />
           ) : (
             <main>
+              {storefrontStatus === 'loading' ? <LoadingSkeleton kind="home" label="Loading homepage" /> : <>
               {contentStatus === 'missing' && (
                 <p className="border-y border-border bg-beige px-6 py-4 text-center text-sm text-muted" role="status">
                   Homepage content is being set up.
@@ -100,23 +153,16 @@ function StorefrontPage({
                 </p>
               )}
               <Hero />
-              <Reveal>
-                <ProductOfferings />
-              </Reveal>
-              <Reveal>
-                <Bestsellers />
-              </Reveal>
-              <Reveal>
-                <GiftingAtelier />
-              </Reveal>
-              <Reveal>
-                <Craftsmanship />
-              </Reveal>
-              <Reveal>
-                <Editorial />
-              </Reveal>
+              <ProductOfferings />
+              <Bestsellers />
+              <WorkshopBooking />
+              <Craftsmanship />
+              <Editorial />
+              <GiftingAtelier />
+              </>}
             </main>
           )}
+          </div>
         </div>
 
         <Footer />

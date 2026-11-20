@@ -1,7 +1,7 @@
-import type { HomepageContent, StoreProduct, StoreProductCategory } from './shopify'
+import type { HomepageContent, StoreProduct, StoreProductCategory } from './commerce'
 
 export const MAUSAM_CART_STORAGE_KEY = 'mausam_artwork_cart_v1'
-export const SHOPIFY_CART_STORAGE_KEY = 'mausam_artwork_shopify_cart_id_v1'
+export const SERVER_CART_STORAGE_KEY = 'mausam_artwork_server_cart_id_v1'
 export const DEFAULT_CURRENCY = 'INR'
 export const COMPLIMENTARY_SHIPPING_LABEL = 'Complimentary Atelier Delivery'
 
@@ -18,11 +18,11 @@ export interface CartItem {
 }
 
 export interface CartContextType {
-  mode: 'preview' | 'live'
+  mode: 'preview' | 'test' | 'live'
   status: 'loading' | 'ready' | 'unavailable'
+  checkoutCartId: string | null
   products: StoreProduct[]
   featuredProducts: StoreProduct[]
-  missingFeaturedProductCount: number
   homepageContent: HomepageContent | null
   homepageStatus: 'loading' | 'ready' | 'unavailable'
   items: CartItem[]
@@ -38,7 +38,7 @@ export interface CartContextType {
   closeCart: () => void
   openCheckout: () => void
   closeCheckout: () => void
-  addItem: (product: StoreProduct, variantId: string, quantity?: number) => Promise<void>
+  addItem: (product: StoreProduct, variantId: string, quantity?: number) => Promise<boolean>
   removeItem: (id: string) => Promise<void>
   updateQuantity: (id: string, quantity: number) => Promise<void>
   checkout: () => Promise<void>
