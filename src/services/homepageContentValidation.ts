@@ -1,5 +1,4 @@
 import type { HomepageContent, StorefrontMedia } from '../types/commerce.js'
-import { ambientMoments } from '../data.js'
 
 const NATIVE_ID_PATTERN = /^[a-f\d]{8}-[a-f\d]{4}-[1-8][a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i
 
@@ -129,12 +128,11 @@ export function validateHomepageContent(value: unknown): HomepageContent | null 
 
   const moments = editorial.moments
   if (!Array.isArray(moments) || moments.length !== 4) throw new TypeError('The homepage editorial tiles are invalid.')
-  const editorialMoments = moments.map((moment, index) => {
+  const editorialMoments = moments.map((moment) => {
     if (!isRecord(moment)) throw new TypeError('The homepage contains an invalid editorial tile.')
-    const productHandle = moment.productHandle == null
-      ? ambientMoments[index]?.productHandle ?? ''
+    const productHandle = moment.productHandle == null || moment.productHandle === ''
+      ? ''
       : readText(moment.productHandle, 'editorial product handle', 200).trim()
-    if (!productHandle) throw new TypeError('Homepage content contains an invalid editorial product handle.')
     return {
       label: readText(moment.label, 'editorial label', 120),
       tag: readText(moment.tag, 'editorial tag', 100),

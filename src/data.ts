@@ -449,8 +449,8 @@ export interface EditorialMoment {
 }
 
 export const ambientMoments: EditorialMoment[] = [
-  { image: '/images/products/editorial-bedside.webp', label: 'Golden Hour Bedside', tag: 'Sculptural Glow', productHandle: 'candle-sculpture-bust' },
-  { image: '/images/products/editorial-dinner.webp', label: 'Festive Dining Setting', tag: 'Urli & Taper Styling', productHandle: 'candle-burgundy-tapers' },
-  { image: '/images/products/editorial-spa.webp', label: 'Sanctuary Spa Moment', tag: 'Botanical Lotus Petals', productHandle: 'candle-lotus-urli' },
+  { image: '/images/products/editorial-bedside.webp', label: 'Golden Hour Bedside', tag: 'Sculptural Glow', productHandle: '' },
+  { image: '/images/products/editorial-dinner.webp', label: 'Festive Dining Setting', tag: 'Urli & Taper Styling', productHandle: '' },
+  { image: '/images/products/editorial-spa.webp', label: 'Sanctuary Spa Moment', tag: 'Botanical Lotus Petals', productHandle: '' },
   { image: '/images/products/editorial-nook.webp', label: 'Reading Nook Dusk', tag: 'Handcrafted Tapers', productHandle: 'candle-burgundy-tapers' },
 ]

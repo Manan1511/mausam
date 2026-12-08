@@ -29,7 +29,7 @@ export default function GiftingAtelier() {
         </div>
         <div className="flex flex-col justify-center px-5 py-10 sm:px-10 sm:py-14 lg:px-14 xl:px-20">
           {eyebrow && <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.15em] text-muted">{eyebrow}</p>}
-          <h2 className="m-0 max-w-[14ch] font-serif text-3xl font-normal leading-[1.04] text-ink sm:text-4xl lg:text-5xl">{title}</h2>
+          <h2 className="m-0 max-w-[14ch] font-serif text-3xl font-semibold leading-[1.04] text-ink sm:text-4xl lg:text-5xl">{title}</h2>
           {body && <p className="text-pretty mb-0 mt-4 max-w-[56ch] text-sm leading-6 text-[#5d554d] sm:text-base sm:leading-7">{body}</p>}
           {steps.length > 0 && (
             <ol className="mt-8 list-none border-t border-border p-0">

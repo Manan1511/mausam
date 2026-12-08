@@ -20,7 +20,7 @@ export default function Craftsmanship() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid gap-7 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-16">
           <div>
-            <h2 className="m-0 max-w-[16ch] font-serif text-3xl font-normal leading-[1.06] text-ink sm:text-4xl">{title}</h2>
+            <h2 className="m-0 max-w-[16ch] font-serif text-3xl font-semibold leading-[1.06] text-ink sm:text-4xl">{title}</h2>
             {body && <p className="mb-0 mt-4 max-w-[58ch] text-sm leading-6 text-[#5d554d]">{body}</p>}
           </div>
           <div className="max-h-72 overflow-hidden bg-white lg:max-h-80">
@@ -30,7 +30,7 @@ export default function Craftsmanship() {
         {features.length > 0 && <ul className="mt-9 grid list-none gap-x-8 gap-y-7 border-t border-border p-0 pt-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
           {features.map((feature, index) => (
             <li key={`${feature.title}-${index}`} className="min-w-0">
-              <h3 className="m-0 font-serif text-xl font-medium leading-tight text-ink sm:text-2xl">{feature.title}</h3>
+              <h3 className="m-0 font-serif text-xl font-semibold leading-tight text-ink sm:text-2xl">{feature.title}</h3>
               <p className="mb-0 mt-2 line-clamp-3 text-xs leading-5 text-muted sm:text-[13px] sm:leading-6">{feature.description}</p>
             </li>
           ))}

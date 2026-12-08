@@ -4,18 +4,19 @@
   --font-serif: "Cormorant Garamond", serif;
   --font-sans: "Jost", sans-serif;
 
-  --color-cream: #fbf9f5;
-  --color-beige: #efece6;
-  --color-border: #d8cfc4;
-  --color-ink: #1e1a17;
-  --color-gold: #bfa16f;
-  --color-muted: #8a8178;
+  --color-cream: #fbfaf8;
+  --color-beige: #f2efe9;
+  --color-border: #e2ddd5;
+  --color-ink: #201d1a;
+  --color-gold: #a9875d;
+  --color-muted: #6e665f;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    scroll-padding-top: 6rem;
   }
 
   body {
@@ -28,6 +29,16 @@
 
   * {
     box-sizing: border-box;
+  }
+
+  ::selection {
+    background: #d8c7ae;
+    color: #201d1a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #51463a;
+    outline-offset: 3px;
   }
 
   a {
@@ -45,6 +56,24 @@
   html {
     scroll-behavior: auto;
   }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.featured-product-rail {
+  scroll-behavior: auto;
+  scrollbar-width: none;
+}
+
+.featured-product-rail::-webkit-scrollbar {
+  display: none;
 }
 
 .admin-root {

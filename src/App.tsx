@@ -2,12 +2,13 @@ import { lazy, Suspense, useState, useEffect, useCallback } from 'react'
 import AnnouncementBar from './components/AnnouncementBar'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import OffersBanner from './components/OffersBanner'
+import ClientReviews from './components/ClientReviews'
+import Testimonials from './components/Testimonials'
 import ProductOfferings from './components/ProductOfferings'
 import Bestsellers from './components/Bestsellers'
 import WorkshopBooking from './components/WorkshopBooking'
 import GiftingAtelier from './components/GiftingAtelier'
-import Craftsmanship from './components/Craftsmanship'
-import Editorial from './components/Editorial'
 import Footer from './components/Footer'
 import { CartProvider } from './context/CartProvider'
 import { useCart } from './context/cartContextDef'
@@ -153,12 +154,13 @@ function StorefrontPage({
                 </p>
               )}
               <Hero />
+              <OffersBanner />
+              <ClientReviews />
               <ProductOfferings />
               <Bestsellers />
-              <WorkshopBooking />
-              <Craftsmanship />
-              <Editorial />
               <GiftingAtelier />
+              <WorkshopBooking />
+              <Testimonials />
               </>}
             </main>
           )}

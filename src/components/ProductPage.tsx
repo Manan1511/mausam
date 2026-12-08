@@ -29,7 +29,7 @@ export default function ProductPage({ handle, onNavigateHome }: { handle: string
 function ProductMessage({ title, onNavigateHome }: { title: string; onNavigateHome: () => void }) {
   return <main className="mx-auto flex min-h-[55vh] max-w-7xl flex-col items-start justify-center px-4 py-16 sm:px-6 lg:px-10">
     <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-muted">Mausam Artwork</p>
-    <h1 className="m-0 font-serif text-3xl font-normal text-ink">{title}</h1>
+    <h1 className="m-0 font-serif text-3xl font-semibold text-ink">{title}</h1>
     <button type="button" onClick={onNavigateHome} className="mt-6 min-h-11 border border-ink px-5 text-xs uppercase tracking-[0.1em] text-ink hover:bg-ink hover:text-white">Return to the atelier</button>
   </main>
 }
@@ -84,7 +84,7 @@ function ProductDetails({ product, onNavigateHome }: { product: StoreProduct; on
           <BotanicalBloomMark className="h-5 w-5 shrink-0 text-gold" />
           <p className="m-0 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{categoryLabel}</p>
         </div>
-        <h1 className="m-0 font-serif text-3xl font-normal leading-tight text-ink sm:text-4xl lg:text-5xl">{product.title}</h1>
+        <h1 className="m-0 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl lg:text-5xl">{product.title}</h1>
         {product.subtitle && <p className="mb-0 mt-3 text-sm leading-6 text-muted sm:text-base">{product.subtitle}</p>}
         <p className="mb-0 mt-5 text-lg font-medium tabular-nums text-ink">
           {hasPriceRange && <span className="mr-1 text-sm font-normal text-muted">From</span>}
@@ -104,7 +104,7 @@ function ProductDetails({ product, onNavigateHome }: { product: StoreProduct; on
         {addFeedback === 'added' && <p className="mb-0 mt-3 text-sm text-muted" role="status">Added to your bag.</p>}
 
         <div className="mt-7 border-y border-border py-5">
-          <h2 className="m-0 font-serif text-xl font-normal text-ink">About this piece</h2>
+          <h2 className="m-0 font-serif text-xl font-semibold text-ink">About this piece</h2>
           <p className="mb-0 mt-3 whitespace-pre-line text-sm leading-6 text-muted">{product.description}</p>
         </div>
 

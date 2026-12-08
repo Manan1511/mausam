@@ -43,7 +43,7 @@ export default function PolicyPage({ policy }: { policy: PolicyKey }) {
     </header>
     <main className="mx-auto min-h-[70vh] w-full max-w-3xl px-4 py-12 sm:px-8 sm:py-20">
       <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">Customer care</p>
-      <h1 className="m-0 font-serif text-3xl font-normal leading-tight sm:text-4xl">{POLICY_LABELS[policy]}</h1>
+      <h1 className="m-0 font-serif text-3xl font-semibold leading-tight sm:text-4xl">{POLICY_LABELS[policy]}</h1>
        <BotanicalDivider className="mt-6 h-7 w-44 text-gold/80" />
       {loading && <LoadingSkeleton kind="text" label="Loading policy" />}
       {error && <p className="mt-8 border border-red-300 bg-red-50 p-5 text-sm text-red-900" role="alert">{error}</p>}

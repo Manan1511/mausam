@@ -1,5 +1,4 @@
 import { useWorkshopInquiry } from '../hooks/useWorkshopInquiry'
-import { BotanicalDivider, BotanicalSprig } from './BotanicalGraphics'
 
 const WORKSHOP_TOPICS = ['Upcoming sessions', 'Availability', 'Booking details']
 
@@ -18,7 +17,7 @@ export default function WorkshopPage() {
 
       <section aria-labelledby="workshop-page-title" className="mx-auto grid max-w-[1440px] lg:min-h-[600px] lg:grid-cols-[0.9fr_1.1fr]">
         <div className="flex flex-col items-start justify-center px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
-          <h1 id="workshop-page-title" className="m-0 max-w-[12ch] font-serif text-4xl font-normal leading-[1.02] text-ink sm:text-5xl lg:text-6xl">
+          <h1 id="workshop-page-title" className="m-0 max-w-[12ch] font-serif text-4xl font-semibold leading-[1.02] text-ink sm:text-5xl lg:text-6xl">
             Make something beautiful with us.
           </h1>
           <p className="mb-0 mt-5 max-w-[48ch] text-sm leading-6 text-muted sm:text-base sm:leading-7">
@@ -51,25 +50,22 @@ export default function WorkshopPage() {
           </p>
         </div>
 
-        <div className="relative min-h-[300px] overflow-hidden bg-beige sm:min-h-[420px] lg:min-h-full">
+        <div className="relative aspect-square overflow-hidden bg-beige lg:aspect-auto lg:min-h-full">
           <img
             src="/images/products/hero-lifestyle.webp"
             alt="Mausam candles and floral keepsakes arranged together"
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-contain"
           />
-          <div aria-hidden="true" className="absolute inset-0 bg-ink/10" />
-          <BotanicalSprig className="pointer-events-none absolute bottom-5 right-3 h-44 w-40 text-cream/90 drop-shadow-sm sm:bottom-8 sm:right-6 sm:h-60 sm:w-52" />
         </div>
       </section>
 
-      <section aria-labelledby="workshop-questions-title" className="border-y border-border bg-[#f7f5f1] px-6 py-12 sm:px-10 sm:py-16 lg:py-20">
+      <section aria-labelledby="workshop-questions-title" className="border-y border-border bg-cream px-6 py-12 sm:px-10 sm:py-16 lg:py-20">
         <div className="mx-auto grid max-w-[1200px] gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
           <div>
-            <BotanicalDivider className="mb-5 h-7 w-44 text-gold/80" />
-            <h2 id="workshop-questions-title" className="m-0 max-w-[15ch] font-serif text-3xl font-normal leading-tight text-ink sm:text-4xl">
+            <h2 id="workshop-questions-title" className="m-0 max-w-[15ch] font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
               Ask the atelier.
             </h2>
             <p className="mb-0 mt-3 max-w-[42ch] text-sm leading-6 text-muted">

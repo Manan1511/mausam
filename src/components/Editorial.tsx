@@ -9,9 +9,8 @@ export default function Editorial() {
 
   const moments = mode === 'preview'
     ? ambientMoments.map((item) => ({ ...item, imageUrl: item.image }))
-    : (content?.editorial.moments ?? []).map((item, index) => ({
+    : (content?.editorial.moments ?? []).map((item) => ({
       ...item,
-      productHandle: item.productHandle || ambientMoments[index]?.productHandle || '',
       imageUrl: item.image?.url ?? null,
     }))
   const eyebrow = content?.editorial.eyebrow ?? 'Editorial'
@@ -25,7 +24,7 @@ export default function Editorial() {
         </div>
         <div className="mb-8 max-w-2xl sm:mb-10 lg:mb-12">
           {eyebrow && <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.15em] text-muted">{eyebrow}</p>}
-          <h2 className="m-0 font-serif text-3xl font-normal leading-[1.05] text-ink sm:text-4xl lg:text-5xl">{title}</h2>
+          <h2 className="m-0 font-serif text-3xl font-semibold leading-[1.05] text-ink sm:text-4xl lg:text-5xl">{title}</h2>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
           {moments.map((item, index) => (
@@ -65,7 +64,7 @@ function EditorialCard({
           <span className="mt-1 line-clamp-2 block min-h-8 text-[10px] leading-4 uppercase tracking-[0.1em] text-muted sm:text-[11px]">{tag || '\u00a0'}</span>
         </div>
         <span className="mt-3 flex items-center justify-between gap-2 text-[10px] font-medium uppercase tracking-[0.1em] text-ink sm:text-[11px]">
-          <span>View product</span>
+          <span>{productHandle ? 'View product' : 'Shop the collection'}</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1">
             <path d="M4 12h15m0 0-6-6m6 6-6 6" />
           </svg>
@@ -76,8 +75,8 @@ function EditorialCard({
 
   return (
     <a
-      href={productPagePath(productHandle)}
-      aria-label={`View product for ${label}`}
+      href={productHandle ? productPagePath(productHandle) : '/#shop'}
+      aria-label={productHandle ? `View product for ${label}` : `Shop the collection: ${label}`}
       className="group block min-w-0 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
     >
       {contents}
