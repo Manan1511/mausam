@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { ApiClientError } from '../services/apiClient'
 import { newsletterApi } from '../services/newsletterApi'
-import { BotanicalBloomMark } from '../components/BotanicalGraphics'
 
 export default function NewsletterUnsubscribePage() {
   const token = new URLSearchParams(window.location.search).get('token') ?? ''
@@ -24,9 +23,9 @@ export default function NewsletterUnsubscribePage() {
 
   return (
     <div className="min-h-[100dvh] bg-cream text-ink">
-      <header className="border-b border-border px-5 py-5 sm:px-8"><a href="/" className="inline-flex items-center gap-2 font-serif text-lg font-semibold tracking-[0.12em]" aria-label="Mausam Artwork home"><BotanicalBloomMark className="h-3.5 w-3.5 text-gold" />MAUSAM ARTWORK<BotanicalBloomMark className="h-3.5 w-3.5 text-gold" /></a></header>
+      <header className="border-b border-border px-5 py-5 sm:px-8"><a href="/" className="inline-flex items-center gap-2 font-serif text-lg font-semibold tracking-[0.12em]" aria-label="Mausam Artwork home">MAUSAM ARTWORK</a></header>
       <main className="mx-auto max-w-xl px-4 py-12 sm:px-8 sm:py-20">
-        <section className="border border-border bg-white p-5 sm:p-9">
+        <section className="border border-border bg-surface p-5 sm:p-9">
           <div className="mb-5 h-1 w-12 bg-gold" />
           <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-gold">Seasonal notes</p>
           <h1 className="m-0 font-serif text-3xl font-medium">Unsubscribe</h1>

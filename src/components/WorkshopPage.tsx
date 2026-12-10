@@ -29,14 +29,14 @@ export default function WorkshopPage() {
                 href={inquiryHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-3 bg-ink px-7 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#484139] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="inline-flex min-h-12 items-center justify-center gap-3 bg-ink px-7 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-maroon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 Enquire on WhatsApp <span aria-hidden="true" className="text-base">→</span>
               </a>
             ) : (
               <a
                 href="#story"
-                className="inline-flex min-h-12 items-center justify-center gap-3 bg-ink px-7 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#484139] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="inline-flex min-h-12 items-center justify-center gap-3 bg-ink px-7 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-maroon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 Contact the atelier <span aria-hidden="true" className="text-base">→</span>
               </a>

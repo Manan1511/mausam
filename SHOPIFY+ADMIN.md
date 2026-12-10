@@ -1,4 +1,6 @@
-# Shopify + Custom Admin Playbook
+# Historical Shopify + Custom Admin Playbook
+
+> Historical only. This project no longer uses Shopify or Netlify. Current architecture and instructions are in [HOSTINGER+ADMIN.md](HOSTINGER+ADMIN.md) and [the Hostinger setup runbook](docs/HOSTINGER_SETUP.md). Keep this file only as a record of the superseded integration and its history.
 
 Reusable implementation notes for future Shopify-backed websites. Read this before changing storefront, cart, checkout, content-admin, or Shopify authentication code. Treat current source and the user's current decisions as authoritative; this file records one proven architecture and its failure history, not a universal mandate.
 

@@ -2,14 +2,14 @@ import { lazy, Suspense, useState, useEffect, useCallback } from 'react'
 import AnnouncementBar from './components/AnnouncementBar'
 import Header from './components/Header'
 import Hero from './components/Hero'
-import OffersBanner from './components/OffersBanner'
-import ClientReviews from './components/ClientReviews'
 import Testimonials from './components/Testimonials'
 import ProductOfferings from './components/ProductOfferings'
-import Bestsellers from './components/Bestsellers'
+import Movements from './components/Movements'
+import Collections from './components/Collections'
 import WorkshopBooking from './components/WorkshopBooking'
 import GiftingAtelier from './components/GiftingAtelier'
 import Footer from './components/Footer'
+import Reveal from './components/Reveal'
 import { CartProvider } from './context/CartProvider'
 import { useCart } from './context/cartContextDef'
 import CartDrawer from './components/CartDrawer'
@@ -74,6 +74,9 @@ function StorefrontApp({ productHandle, isWorkshopPage, isGiftingPage }: { produ
             el.scrollIntoView({ behavior: 'smooth' })
           }
         }, 50)
+      } else {
+        // Shop pages (#shop/...) and the bare homepage are views of their own, not in-page anchors: start at the top.
+        window.scrollTo({ top: 0, behavior: 'instant' })
       }
     }
 
@@ -154,13 +157,12 @@ function StorefrontPage({
                 </p>
               )}
               <Hero />
-              <OffersBanner />
-              <ClientReviews />
-              <ProductOfferings />
-              <Bestsellers />
-              <GiftingAtelier />
-              <WorkshopBooking />
-              <Testimonials />
+              <Reveal><ProductOfferings /></Reveal>
+              <Reveal><Collections /></Reveal>
+              <Reveal><Movements /></Reveal>
+              <Reveal><WorkshopBooking /></Reveal>
+              <Reveal><GiftingAtelier /></Reveal>
+              <Reveal><Testimonials /></Reveal>
               </>}
             </main>
           )}

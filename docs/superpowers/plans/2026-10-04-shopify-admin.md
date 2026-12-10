@@ -1,4 +1,6 @@
-# Shopify Storefront and Content Admin Implementation Plan
+# Historical Shopify Storefront and Content Admin Implementation Plan
+
+> Superseded by the approved Hostinger commerce refactor. Retained for history; do not execute. See [the current Hostinger runbook](../../HOSTINGER_SETUP.md) and [HOSTINGER+ADMIN.md](../../../HOSTINGER+ADMIN.md).
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 

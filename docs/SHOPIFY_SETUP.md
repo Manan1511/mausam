@@ -1,4 +1,6 @@
-# Shopify setup handoff
+# Historical Shopify setup handoff
+
+> Historical only. Shopify and Netlify were replaced by the Hostinger-native backend. Do not use these instructions for current development or deployment; see [the current Hostinger runbook](HOSTINGER_SETUP.md) and [HOSTINGER+ADMIN.md](../HOSTINGER+ADMIN.md).
 
 This repository is prepared for Shopify but is not connected to a store yet. Keep the site in preview mode until a Shopify development store, app credentials, and the staff allowlist are available. No credentials or email addresses are included in this document.
 

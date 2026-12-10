@@ -3,7 +3,6 @@ import { useCart } from '../context/cartContextDef'
 import { formatMoney } from '../utils/cartUtils'
 import { COMPLIMENTARY_SHIPPING_LABEL } from '../types/cart'
 import { useModalFocus } from '../hooks/useModalFocus'
-import { BotanicalArtwork } from './BotanicalGraphics'
 
 export default function CartDrawer() {
   const {
@@ -87,7 +86,6 @@ export default function CartDrawer() {
             )}
             {items.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-                <BotanicalArtwork variant="sprig" className="mb-2 h-12 w-28 object-contain" />
                 <div className="w-16 h-16 rounded-full bg-beige border border-border flex items-center justify-center mb-4 text-gold">
                   <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
@@ -176,7 +174,7 @@ export default function CartDrawer() {
 
                       {/* Quantity and Price */}
                       <div className="mt-3 flex min-w-0 items-center justify-between gap-2 border-t border-border/50 pt-2">
-                        <div className="flex shrink-0 items-center border border-border bg-white">
+                        <div className="flex shrink-0 items-center border border-border bg-surface">
                           <button
                             type="button"
                             onClick={() => item.quantity === 1

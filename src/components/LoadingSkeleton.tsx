@@ -1,7 +1,7 @@
 type SkeletonKind = 'page' | 'home' | 'product' | 'cards' | 'text' | 'search'
 
 export default function LoadingSkeleton({ kind = 'page', label = 'Loading content' }: { kind?: SkeletonKind; label?: string }) {
-  const block = 'rounded-sm bg-[#eae5dd]'
+  const block = 'rounded-sm bg-beige'
   return <div role="status" aria-label={label} className={kind === 'search' ? 'py-4' : kind === 'cards' ? 'px-4 py-4 sm:px-6 lg:px-10' : 'mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10'}>
     <span className="sr-only">{label}</span>
     {kind === 'search' ? <div aria-hidden="true" className="space-y-3">{[0, 1, 2].map((item) => <div key={item} className="flex items-center gap-3"><div className={`${block} h-12 w-12`} /><div className="flex-1 space-y-2"><div className={`${block} h-3 w-2/3`} /><div className={`${block} h-2 w-1/3`} /></div></div>)}</div>

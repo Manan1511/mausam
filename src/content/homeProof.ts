@@ -2,12 +2,6 @@
 // Every list starts empty on purpose: a section renders only when it has real
 // entries, so nothing on the site is invented. Fill these in with your own facts.
 
-export interface OfferBanner {
-  text: string
-  ctaLabel?: string
-  href?: string
-}
-
 export interface CorporateReview {
   brand: string
   /** Optional path under /public, e.g. '/images/clients/acme.webp'. */
@@ -39,11 +33,30 @@ export interface CollageImage {
   alt: string
 }
 
-export const offerBanners: OfferBanner[] = []
+export interface MovementClip {
+  title: string
+  /** Poster photo under /public, e.g. '/images/movements/diwali.webp'. */
+  poster: string
+  /** Optional vertical video under /public, e.g. '/videos/diwali.mp4'. */
+  video?: string
+}
 
 export const corporateReviews: CorporateReview[] = []
 
 export const testimonials: Testimonial[] = []
+
+/**
+ * Clips for "Movements with Mausam". Stand-in photos until real vertical videos arrive: add
+ * `video: '/videos/name.mp4'` to an entry (keeping its poster) and it plays in place. Empty the list to hide the section.
+ */
+export const movements: MovementClip[] = [
+  { title: 'Floral candle creations', poster: '/images/products/candle-floating-petal.webp' },
+  { title: 'Keepsake arrangements', poster: '/images/products/bouquet-keepsake-arrangement.webp' },
+  { title: 'Everlasting bouquets', poster: '/images/products/bouquet-english-roses.webp' },
+]
+
+/** Optional workshop video shown beside the "Create Your Own Candle" text (path under /public). */
+export const workshopVideo = null as { src: string; poster: string } | null
 
 export const workshopStats: WorkshopStats = {}
 

@@ -1,13 +1,30 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
+import { parseListenPort } from './server/config.js'
 
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  server: {
-    allowedHosts: true,
-    port: Number(process.env.PORT) || 5173,
-    strictPort: true,
-  },
+export function resolveServerProxyTarget(environment: Record<string, string | undefined>): string {
+  return `http://127.0.0.1:${parseListenPort(environment.PORT)}`
+}
+
+export default defineConfig(({ mode }) => {
+  const fileEnvironment = loadEnv(mode, process.cwd(), '')
+  const environment = { ...fileEnvironment, ...process.env }
+  return {
+    plugins: [react(), tailwindcss()],
+    server: {
+      port: parseListenPort(environment.VITE_PORT ?? '5173'),
+      strictPort: true,
+      proxy: {
+        '/api': {
+          target: resolveServerProxyTarget(environment),
+          changeOrigin: false,
+        },
+      },
+    },
+    build: {
+      outDir: 'dist/client',
+      emptyOutDir: true,
+    },
+  }
 })

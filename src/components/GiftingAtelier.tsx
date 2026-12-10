@@ -1,7 +1,10 @@
 import { giftSteps } from '../data'
 import { useStorefrontContent } from '../context/StorefrontContentProvider'
+import Button from './ui/Button'
+import { Icon, type IconName } from './ui/icons'
+import SectionHeading from './ui/SectionHeading'
 
-const DEFAULT_GIFT_IMAGE = '/images/products/bouquet-celebration-tag.webp'
+const STEP_ICONS: IconName[] = ['calendar', 'candle', 'pencil', 'gift', 'truck']
 
 export default function GiftingAtelier() {
   const { content, mode } = useStorefrontContent()
@@ -9,46 +12,47 @@ export default function GiftingAtelier() {
 
   const gifting = content?.gifting
   const steps = mode === 'preview' ? giftSteps : gifting?.steps ?? []
-  const image = gifting?.image?.url ?? DEFAULT_GIFT_IMAGE
-  const imageAlt = gifting?.image?.altText ?? 'A floral keepsake prepared as a gift'
   const eyebrow = gifting?.eyebrow ?? 'The Gifting Atelier'
-  const title = gifting?.title ?? 'Thoughtful Keepsakes & Bespoke Gifting'
-  const body = gifting?.body ?? 'From birthday surprises and anniversary boxes to wedding favors and festive corporate hampers, each piece is packaged to delight.'
-  const primaryLabel = gifting?.ctaLabel ?? 'Explore Gifting Curations'
+  const title = gifting?.title ?? 'Personalisation, in Every Detail'
+  const body = gifting?.body ?? 'From intimate celebrations to grand occasions, Mausam Artwork allows each gift to become distinctly yours. Depending on the occasion and scale, gifts can be personalised through curated candle selections, bespoke packaging, personalised notes, custom labels, event details, colour & packaging adaptations, curated gift sets, and bulk gifting.'
+  const primaryLabel = gifting?.ctaLabel ?? 'Discover The Gifting Atelier'
   const configuredPrimaryHref = gifting?.ctaHref ?? '/gifting'
   const primaryHref = configuredPrimaryHref === '#offerings' ? '/gifting' : configuredPrimaryHref
   const secondaryLabel = mode === 'preview' ? 'Bespoke gifting' : gifting?.secondaryCtaLabel
   const configuredSecondaryHref = mode === 'preview' ? undefined : gifting?.secondaryCtaHref
   const secondaryHref = configuredSecondaryHref?.includes('919876543210') ? undefined : configuredSecondaryHref
 
+  const words = title.trim().split(/\s+/)
+  const lead = words.length > 3 ? words.slice(0, -2).join(' ') : title
+  const tail = words.length > 3 ? words.slice(-2).join(' ') : undefined
+
   return (
-    <section id="gifting" className="scroll-mt-28 bg-white py-14 sm:py-18 lg:py-24">
-      <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
-        <div className="relative min-h-[320px] overflow-hidden bg-[#f0ece6] sm:min-h-[440px] lg:min-h-[640px]">
-          <img src={image} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+    <section id="gifting" aria-labelledby="gifting-heading" className="scroll-mt-28 bg-cream py-14 sm:py-20">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+        <SectionHeading id="gifting-heading" label={eyebrow} title={lead} italic={tail} />
+        {body && <p className="mx-auto mb-0 mt-5 max-w-[64ch] text-center text-[15px] leading-6 text-ink/85">{body}</p>}
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          {primaryLabel && primaryHref && <Button href={primaryHref} variant="pill">{primaryLabel} <Icon name="arrowUpRight" className="h-4 w-4" /></Button>}
+          {secondaryLabel && secondaryHref && <Button href={secondaryHref} variant="link" {...(secondaryHref.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{secondaryLabel}</Button>}
         </div>
-        <div className="flex flex-col justify-center px-5 py-10 sm:px-10 sm:py-14 lg:px-14 xl:px-20">
-          {eyebrow && <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.15em] text-muted">{eyebrow}</p>}
-          <h2 className="m-0 max-w-[14ch] font-serif text-3xl font-semibold leading-[1.04] text-ink sm:text-4xl lg:text-5xl">{title}</h2>
-          {body && <p className="text-pretty mb-0 mt-4 max-w-[56ch] text-sm leading-6 text-[#5d554d] sm:text-base sm:leading-7">{body}</p>}
-          {steps.length > 0 && (
-            <ol className="mt-8 list-none border-t border-border p-0">
-              {steps.map((step, index) => (
-                <li key={`${step.title}-${index}`} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-border py-4 sm:grid-cols-[3rem_1fr]">
-                  <span className="font-serif text-xl text-muted">{String(index + 1).padStart(2, '0')}</span>
-                  <span>
-                    <span className="block font-medium text-ink">{step.title}</span>
-                    <span className="mt-1 block text-xs leading-5 text-muted sm:text-[13px] sm:leading-6">{step.description}</span>
+
+        {steps.length > 0 && (
+          <ol className="m-0 mt-12 grid list-none gap-x-4 gap-y-8 p-0 sm:grid-cols-2 lg:flex lg:items-start lg:gap-0">
+            {steps.map((step, index) => (
+              <li key={`${step.title}-${index}`} className="flex flex-1 items-start lg:contents">
+                <div className="flex-1 text-center lg:px-3">
+                  <span className="mx-auto flex h-28 w-24 flex-col items-center justify-end gap-3 rounded-t-full bg-beige pb-4 text-ink" aria-hidden="true">
+                    <span className="text-sm tracking-[0.15em] text-ink/80">{String(index + 1).padStart(2, '0')}</span>
+                    <Icon name={STEP_ICONS[index % STEP_ICONS.length]} className="h-7 w-7" />
                   </span>
-                </li>
-              ))}
-            </ol>
-          )}
-          <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
-            {primaryLabel && primaryHref && <a href={primaryHref} className="inline-flex min-h-12 items-center bg-ink px-6 text-[11px] font-medium uppercase tracking-[0.1em] text-white hover:bg-[#484139]">{primaryLabel}</a>}
-            {secondaryLabel && secondaryHref && <a href={secondaryHref} target={secondaryHref.startsWith('https://') ? '_blank' : undefined} rel={secondaryHref.startsWith('https://') ? 'noopener noreferrer' : undefined} className="inline-flex min-h-12 items-center border-b border-ink text-[11px] font-medium uppercase tracking-[0.1em] text-ink hover:text-muted">{secondaryLabel}</a>}
-          </div>
-        </div>
+                  <p className="m-0 mt-4 font-serif text-2xl font-medium leading-tight text-ink">{step.title}</p>
+                  <p className="mx-auto mb-0 mt-2 max-w-[26ch] text-sm leading-6 text-muted">{step.description}</p>
+                </div>
+                {index < steps.length - 1 && <span aria-hidden="true" className="mt-14 hidden h-px w-10 shrink-0 bg-ink/30 lg:block" />}
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
     </section>
   )

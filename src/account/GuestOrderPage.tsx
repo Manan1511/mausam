@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import LoadingSkeleton from '../components/LoadingSkeleton'
 import { customerApi, type CustomerOrder } from '../services/customerApi'
 import { formatMoney } from '../utils/cartUtils'
-import { BotanicalBloomMark, BotanicalDivider } from '../components/BotanicalGraphics'
 
 type PageState = 'loading' | 'ready' | 'unavailable'
 
@@ -43,11 +42,10 @@ export default function GuestOrderPage() {
   const trackingUrl = safeHttpUrl(order?.trackingUrl ?? null)
 
   return (
-    <div className="min-h-[100dvh] bg-white text-ink">
-      <header className="border-b border-border bg-white">
+    <div className="min-h-[100dvh] bg-surface text-ink">
+      <header className="border-b border-border bg-surface">
         <div className="mx-auto flex min-h-[68px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-          <a href="/" className="inline-flex items-center gap-2 font-serif text-lg font-medium tracking-[0.06em] text-ink sm:text-xl" aria-label="Mausam Artwork home">
-            <BotanicalBloomMark className="h-3.5 w-3.5 text-gold" />Mausam Artwork<BotanicalBloomMark className="h-3.5 w-3.5 text-gold" />
+          <a href="/" className="inline-flex items-center gap-2 font-serif text-lg font-medium tracking-[0.06em] text-ink sm:text-xl" aria-label="Mausam Artwork home">Mausam Artwork
           </a>
           <nav className="flex items-center gap-4 text-xs uppercase tracking-[0.1em]">
             <a href="/" className="inline-flex min-h-11 items-center text-xs text-muted underline underline-offset-4">Continue shopping</a>
@@ -59,9 +57,9 @@ export default function GuestOrderPage() {
         <p className="mb-3 text-[10px] uppercase tracking-[0.18em] text-gold">Order status</p>
         <h1 className="m-0 font-serif text-3xl font-normal sm:text-4xl">Your order, thoughtfully made</h1>
         {state === 'loading' && <LoadingSkeleton kind="text" label="Loading your order" />}
-        {state === 'unavailable' && <p className="mt-7 border border-border bg-white p-5 text-sm text-muted" role="alert">{message}</p>}
+        {state === 'unavailable' && <p className="mt-7 border border-border bg-surface p-5 text-sm text-muted" role="alert">{message}</p>}
         {state === 'ready' && order && (
-          <article className="mt-7 border border-border bg-white p-5 sm:p-7">
+          <article className="mt-7 border border-border bg-surface p-5 sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
               <div><p className="m-0 text-[10px] uppercase tracking-[0.12em] text-muted">Order number</p><h2 className="mb-0 mt-1 font-serif text-xl">{order.orderNumber}</h2></div>
               <p className="m-0 font-serif text-xl">{formatMoney(order.total, order.currency)}</p>
@@ -82,7 +80,6 @@ export default function GuestOrderPage() {
         <p className="mt-6 text-xs leading-6 text-muted">This private order link is intended for you. Keep it to yourself, or create an account to keep your order history together.</p>
       </main>
       <footer className="border-t border-border px-5 py-8 text-center text-[11px] text-muted">
-        <BotanicalDivider className="mx-auto mb-5 h-7 w-44 text-gold/80" />
         © 2026 Mausam Artwork · Crafted with care in India
       </footer>
     </div>

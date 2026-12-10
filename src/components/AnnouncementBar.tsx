@@ -3,12 +3,12 @@ import { useStorefrontContent } from '../context/StorefrontContentProvider'
 export default function AnnouncementBar() {
   const { content, mode } = useStorefrontContent()
   const text = mode === 'preview'
-    ? 'Hand-Poured Scented Candles | Bespoke Everlasting Bouquets | Crafted with Love in India'
+    ? 'Hand-Poured Candles · Everlasting Bouquets · Crafted with Love in India'
     : content?.announcement.enabled ? content.announcement.text : ''
   if (!text) return null
 
   return (
-    <div className="bg-ink px-4 py-2.5 text-center font-sans text-xs font-medium uppercase tracking-[0.14em] text-cream">
+    <div className="bg-tan px-4 py-2.5 text-center font-serif text-xs uppercase tracking-[0.1em] text-white sm:text-sm sm:tracking-[0.12em]">
       {text}
     </div>
   )

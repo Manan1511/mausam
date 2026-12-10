@@ -4,8 +4,10 @@ import { productPagePath, shopSearchHash } from './productGallery'
 import { storefrontApi } from '../services/storefrontApi'
 import type { StoreProduct } from '../types/commerce'
 import LoadingSkeleton from './LoadingSkeleton'
+import { Icon } from './ui/icons'
 
-const NAV_LINKS = [
+const DRAWER_LINKS = [
+  { href: '/', label: 'Home' },
   { href: '/#shop', label: 'Shop all' },
   { href: '/#shop/candles', label: 'Candles' },
   { href: '/#shop/bouquets', label: 'Bouquets' },
@@ -13,24 +15,8 @@ const NAV_LINKS = [
   { href: '/#shop/home-decor', label: 'Home décor' },
   { href: '/gifting', label: 'Gifting' },
   { href: '/workshops', label: 'Book a workshop' },
+  { href: '/account', label: 'My account' },
 ]
-
-const MOBILE_NAV_LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/#shop', label: 'Shop' },
-  { href: '/workshops', label: 'Book a workshop' },
-]
-
-function Icon({ name }: { name: 'menu' | 'search' | 'account' | 'bag' | 'close' }) {
-  const paths = {
-    menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
-    search: <><circle cx="10.8" cy="10.8" r="6.3" /><path d="m16 16 4 4" /></>,
-    account: <><circle cx="12" cy="8" r="3.2" /><path d="M5.2 20a6.8 6.8 0 0 1 13.6 0" /></>,
-    bag: <><path d="M5 8.5h14l1 12H4l1-12Z" /><path d="M9 8.5V6a3 3 0 0 1 6 0v2.5" /></>,
-    close: <><path d="m6 6 12 12M18 6 6 18" /></>,
-  }
-  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">{paths[name]}</svg>
-}
 
 export default function Header({ onNavigateHome }: { onNavigateHome: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -93,43 +79,32 @@ export default function Header({ onNavigateHome }: { onNavigateHome: () => void 
     setSearchOpen(false)
   }
 
+  const iconButton = 'inline-flex h-11 w-11 shrink-0 items-center justify-center text-ink transition-colors hover:text-maroon'
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-white text-ink">
-      <div className="relative mx-auto flex min-h-16 max-w-[1440px] items-center justify-between gap-1 px-2 sm:min-h-[68px] sm:gap-2 sm:px-6 lg:px-10">
-        <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-3 md:flex-none max-sm:flex-none">
+    <header className="sticky top-0 z-40 bg-cream text-ink">
+      <div className="relative mx-auto grid h-[72px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-3 sm:h-[80px] sm:px-8">
+        <div className="flex items-center">
           <button
             ref={menuButtonRef}
             type="button"
-            onClick={() => setMenuOpen((value) => !value)}
-            aria-label={menuOpen ? 'Close shop menu' : 'Open shop menu'}
+            onClick={() => { setMenuOpen((value) => !value); setSearchOpen(false) }}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            aria-controls="mobile-shop-menu"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-ink hover:bg-cream sm:h-11 sm:w-11 lg:hidden"
+            aria-controls="site-menu"
+            className={iconButton}
           >
-            <Icon name={menuOpen ? 'close' : 'menu'} />
+            <Icon name={menuOpen ? 'close' : 'menu'} className="h-7 w-7" />
           </button>
-          <a
-            href="/"
-            onClick={goHome}
-            className="inline-flex min-w-0 items-center gap-1.5 truncate font-serif text-[15px] font-medium tracking-[0.045em] text-ink sm:whitespace-nowrap sm:text-[21px] sm:tracking-[0.07em] max-sm:absolute max-sm:left-1/2 max-sm:top-1/2 max-sm:max-w-[calc(100%-14rem)] max-sm:-translate-x-1/2 max-sm:-translate-y-1/2 max-sm:text-center max-sm:text-[14px]"
-            aria-label="Mausam Artwork home"
-          >
-            <img
-              src="/images/logo-icon.webp"
-              alt=""
-              width={44}
-              height={44}
-              className="mr-2 h-11 w-11 shrink-0 rounded-full border border-border object-cover max-sm:hidden"
-            />
-            <span className="truncate">Mausam Artwork</span>
-          </a>
         </div>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-3 text-[13px] lg:flex xl:gap-6">
-          {NAV_LINKS.map((link) => <a key={link.href} href={link.href} className={`min-h-11 inline-flex items-center whitespace-nowrap text-ink hover:text-muted ${link.href === '/workshops' ? 'font-medium underline decoration-gold underline-offset-4' : ''}`}>{link.label}</a>)}
-        </nav>
+        <a href="/" onClick={goHome} aria-label="Mausam Artwork home" className="flex flex-col items-center text-ink no-underline hover:text-ink">
+          <span className="font-serif text-[26px] font-medium leading-none tracking-[0.28em] sm:text-[34px]">MAUSAM</span>
+          <span className="mt-1.5 flex items-center gap-2 text-[9px] font-medium uppercase leading-none tracking-[0.42em] text-gold sm:text-[10px]">
+            <span aria-hidden="true" className="h-px w-5 bg-gold/70" />ARTWORK<span aria-hidden="true" className="h-px w-5 bg-gold/70" />
+          </span>
+        </a>
 
-        <div className="flex shrink-0 items-center justify-end gap-0 sm:gap-1">
+        <div className="flex items-center justify-end">
           <button
             ref={searchButtonRef}
             type="button"
@@ -137,37 +112,35 @@ export default function Header({ onNavigateHome }: { onNavigateHome: () => void 
             aria-label={searchOpen ? 'Close search' : 'Search products'}
             aria-expanded={searchOpen}
             aria-controls="store-search-panel"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-ink hover:bg-cream sm:h-11 sm:w-11"
+            className={iconButton}
           >
-            <Icon name={searchOpen ? 'close' : 'search'} />
+            <Icon name={searchOpen ? 'close' : 'search'} className="h-6 w-6" />
           </button>
-          <a href="/account" aria-label="My account" className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-ink hover:bg-cream sm:h-11 sm:w-11">
-            <Icon name="account" />
-          </a>
           <button
             type="button"
             onClick={openCart}
             data-cart-trigger
-            className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center text-ink hover:bg-cream sm:h-11 sm:w-auto sm:gap-2 sm:px-3 sm:text-[13px]"
+            className={`relative ${iconButton}`}
             aria-label={`Open shopping bag with ${totalItems} ${totalItems === 1 ? 'item' : 'items'}`}
             aria-expanded={isCartOpen}
             aria-controls="cart-dialog"
           >
-            <Icon name="bag" />
-            <span className="hidden sm:inline">Bag</span>
-            <span className="absolute -right-0.5 -top-0.5 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[9px] leading-none text-white sm:static sm:min-w-5 sm:rounded-none sm:bg-transparent sm:px-0 sm:text-[11px] sm:text-ink">{totalItems}</span>
+            <Icon name="bag" className="h-6 w-6" />
+            <span key={totalItems} className={`absolute right-0 top-1 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-maroon px-1 text-[10px] leading-none text-white ${totalItems > 0 ? 'animate-pop' : ''}`}>{totalItems}</span>
           </button>
         </div>
       </div>
 
-      <div id="mobile-shop-menu" aria-hidden={!menuOpen} inert={!menuOpen} className={`overflow-hidden border-t border-border bg-white transition-[max-height] duration-300 lg:hidden ${menuOpen ? 'max-h-[220px]' : 'max-h-0 border-t-0'}`}>
-        <nav aria-label="Mobile navigation" className="flex flex-col px-5 py-2">
-          {MOBILE_NAV_LINKS.map((link) => <a key={link.href} href={link.href} onClick={(event) => { setMenuOpen(false); if (link.href === '/') goHome(event) }} className={`inline-flex min-h-12 w-full items-center border-b border-[#eee9e2] text-sm text-ink ${link.href === '/workshops' ? 'font-medium underline decoration-gold underline-offset-4' : ''}`}>{link.label}</a>)}
+      <div id="site-menu" aria-hidden={!menuOpen} inert={!menuOpen} className={`overflow-hidden bg-cream transition-[max-height] duration-300 ${menuOpen ? 'max-h-[560px] border-t border-border' : 'max-h-0'}`}>
+        <nav aria-label="Main navigation" className="mx-auto grid max-w-[1440px] px-5 py-3 sm:grid-cols-2 sm:gap-x-12 sm:px-8 lg:grid-cols-3">
+          {DRAWER_LINKS.map((link, index) => (
+            <a key={link.href} style={menuOpen ? { '--rise-delay': `${index * 40}ms` } as React.CSSProperties : undefined} href={link.href} onClick={(event) => { setMenuOpen(false); if (link.href === '/') goHome(event) }} className={`inline-flex min-h-12 w-full items-center border-b border-border font-serif text-xl text-ink transition-[padding,color] duration-200 hover:pl-2 hover:text-maroon ${menuOpen ? 'animate-rise' : ''}`}>{link.label}</a>
+          ))}
         </nav>
       </div>
 
       {searchOpen && (
-        <div id="store-search-panel" className="absolute inset-x-0 top-full z-50 border-b border-border bg-white px-4 py-5 shadow-[0_16px_28px_-24px_rgba(32,29,26,0.35)] sm:px-8">
+        <div id="store-search-panel" className="absolute inset-x-0 top-full z-50 border-b border-border bg-cream px-4 py-5 shadow-[0_16px_28px_-24px_rgba(58,31,23,0.35)] sm:px-8">
           <div className="mx-auto max-w-3xl">
             <form role="search" onSubmit={submitSearch} className="flex items-center border-b border-ink focus-within:border-muted">
               <Icon name="search" />
@@ -189,7 +162,7 @@ export default function Header({ onNavigateHome }: { onNavigateHome: () => void 
                 {(status === 'unavailable' || (mode !== 'preview' && searchStatus === 'unavailable')) && <p className="m-0 py-3 text-sm text-muted" role="status">Search is temporarily unavailable. Try again later.</p>}
                 {status === 'ready' && (mode === 'preview' || searchStatus === 'ready') && results.length === 0 && <p className="m-0 py-3 text-sm text-muted">No products found. Try a broader search.</p>}
                 {(mode === 'preview' || searchStatus === 'ready') && results.map((product) => (
-                  <a key={product.id} href={productPagePath(product.handle)} className="flex min-h-[68px] w-full items-center gap-4 border-b border-[#eee9e2] py-2 text-left hover:bg-cream">
+                  <a key={product.id} href={productPagePath(product.handle)} className="flex min-h-[68px] w-full items-center gap-4 border-b border-border py-2 text-left hover:bg-cream">
                     <span className="h-12 w-12 shrink-0 overflow-hidden bg-cream">
                       {product.image?.url && <img src={product.image.url} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" />}
                     </span>

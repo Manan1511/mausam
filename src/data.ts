@@ -400,21 +400,11 @@ export interface GiftStep {
 }
 
 export const giftSteps: GiftStep[] = [
-  {
-    number: '1',
-    title: 'Select Atelier Creations',
-    description: 'Choose your signature hand-poured soy candles, everlasting flower hat boxes, or a bespoke combination.',
-  },
-  {
-    number: '2',
-    title: 'Custom Personalization',
-    description: 'Add a heartfelt handwritten message, custom photo/name tag, and authentic Mausam wax-sealed envelope.',
-  },
-  {
-    number: '3',
-    title: 'Delivered with Care',
-    description: 'Carefully wrapped in keepsake packaging and dispatched safely to doorsteps across India.',
-  },
+  { number: '1', title: 'Tell us about the occasion', description: 'Share your celebration, quantity, budget and timeline.' },
+  { number: '2', title: 'Curate your gifting', description: 'Our team helps select products, fragrances, packaging and personalisation.' },
+  { number: '3', title: 'Make it yours', description: 'We refine the details and create your personalised gifting experience.' },
+  { number: '4', title: 'Beautifully prepared', description: 'Your gifts are produced, wrapped and prepared for the occasion.' },
+  { number: '5', title: 'Gift wrapped & delivered', description: 'Thoughtfully presented, so your order arrives ready to delight.' },
 ]
 
 export interface CraftFeature {

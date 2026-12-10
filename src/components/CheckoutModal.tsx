@@ -5,7 +5,6 @@ import { checkoutApi, type CheckoutAddress, type CheckoutAttempt, type CheckoutD
 import { customerApi, type CustomerAddress } from '../services/customerApi'
 import { formatMoney } from '../utils/cartUtils'
 import { useModalFocus } from '../hooks/useModalFocus'
-import { BotanicalBloomMark } from './BotanicalGraphics'
 
 const RAZORPAY_SCRIPT = 'https://checkout.razorpay.com/v1/checkout.js'
 
@@ -257,7 +256,7 @@ export default function CheckoutModal() {
         description: `Order ${created.orderNumber}`,
         order_id: created.razorpayOrderId,
         prefill: { name: form.recipientName, email: form.email, contact: form.phone },
-        theme: { color: '#1e1a17' },
+        theme: { color: '#5c1a1b' },
         handler(response) {
           void checkoutApi.verify({
             attemptId: created.attemptId,
@@ -336,7 +335,6 @@ export default function CheckoutModal() {
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-cream px-5 py-3 sm:px-6">
             <div>
               <span className="mb-1 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-gold">
-                <BotanicalBloomMark className="h-4 w-4 shrink-0" />
                 {mode === 'preview' ? 'Atelier Preview' : mode === 'test' ? 'Test Checkout' : 'Secure Checkout'}
               </span>
               <h2 id="checkout-modal-title" className="m-0 font-serif text-2xl font-medium text-ink">
@@ -367,35 +365,35 @@ export default function CheckoutModal() {
               <form onSubmit={(event) => void reviewTotal(event)} className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-6">
                 <p className="m-0 text-xs leading-5 text-muted sm:col-span-2">India delivery · Share the details for your parcel and we’ll confirm the complete total before payment.</p>
                 {savedAddresses.length > 0 && <label className="block text-xs font-medium text-ink sm:col-span-2">Use a saved address
-                  <select value={selectedAddressId} onChange={(event) => selectSavedAddress(event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-white px-3 text-base outline-none focus:border-gold">
+                  <select value={selectedAddressId} onChange={(event) => selectSavedAddress(event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-surface px-3 text-base outline-none focus:border-gold">
                     <option value="">Enter a new delivery address</option>
                     {savedAddresses.map((saved) => <option key={saved.id} value={saved.id}>{saved.recipientName} · {saved.city} · {saved.postalCode}{saved.isDefault ? ' (default)' : ''}</option>)}
                   </select>
                 </label>}
                 <label className="block text-xs font-medium text-ink sm:col-span-2">Email for order updates
-                  <input type="email" autoComplete="email" required maxLength={320} value={form.email} onChange={(event) => updateField('email', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-white px-3 text-base outline-none focus:border-gold" />
+                  <input type="email" autoComplete="email" required maxLength={320} value={form.email} onChange={(event) => updateField('email', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-surface px-3 text-base outline-none focus:border-gold" />
                 </label>
                 <label className="block text-xs font-medium text-ink">Recipient name
-                  <input type="text" autoComplete="name" required maxLength={160} value={form.recipientName} onChange={(event) => updateField('recipientName', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-white px-3 text-base outline-none focus:border-gold" />
+                  <input type="text" autoComplete="name" required maxLength={160} value={form.recipientName} onChange={(event) => updateField('recipientName', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-surface px-3 text-base outline-none focus:border-gold" />
                 </label>
                 <label className="block text-xs font-medium text-ink">Phone number
-                  <input type="tel" autoComplete="tel" inputMode="tel" required maxLength={24} value={form.phone} onChange={(event) => updateField('phone', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-white px-3 text-base outline-none focus:border-gold" />
+                  <input type="tel" autoComplete="tel" inputMode="tel" required maxLength={24} value={form.phone} onChange={(event) => updateField('phone', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-surface px-3 text-base outline-none focus:border-gold" />
                 </label>
                 <label className="block text-xs font-medium text-ink">Address line 1
-                  <input type="text" autoComplete="address-line1" required maxLength={240} value={form.line1} onChange={(event) => updateField('line1', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-white px-3 text-base outline-none focus:border-gold" />
+                  <input type="text" autoComplete="address-line1" required maxLength={240} value={form.line1} onChange={(event) => updateField('line1', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-surface px-3 text-base outline-none focus:border-gold" />
                 </label>
                 <label className="block text-xs font-medium text-ink">Address line 2 <span className="font-normal text-muted">(optional)</span>
-                  <input type="text" autoComplete="address-line2" maxLength={240} value={form.line2} onChange={(event) => updateField('line2', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-white px-3 text-base outline-none focus:border-gold" />
+                  <input type="text" autoComplete="address-line2" maxLength={240} value={form.line2} onChange={(event) => updateField('line2', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-surface px-3 text-base outline-none focus:border-gold" />
                 </label>
                 <div className="grid grid-cols-1 gap-3 sm:col-span-2 sm:grid-cols-3">
                   <label className="block text-xs font-medium text-ink">City
-                    <input type="text" autoComplete="address-level2" required maxLength={120} value={form.city} onChange={(event) => updateField('city', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-white px-3 text-base outline-none focus:border-gold" />
+                    <input type="text" autoComplete="address-level2" required maxLength={120} value={form.city} onChange={(event) => updateField('city', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-surface px-3 text-base outline-none focus:border-gold" />
                   </label>
                   <label className="block text-xs font-medium text-ink">State
-                    <input type="text" autoComplete="address-level1" required maxLength={120} value={form.state} onChange={(event) => updateField('state', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-white px-3 text-base outline-none focus:border-gold" />
+                    <input type="text" autoComplete="address-level1" required maxLength={120} value={form.state} onChange={(event) => updateField('state', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-surface px-3 text-base outline-none focus:border-gold" />
                   </label>
                   <label className="block text-xs font-medium text-ink">PIN code
-                  <input type="text" autoComplete="postal-code" inputMode="numeric" pattern="[1-9][0-9]{5}" required maxLength={6} value={form.postalCode} onChange={(event) => updateField('postalCode', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-white px-3 text-base outline-none focus:border-gold" />
+                  <input type="text" autoComplete="postal-code" inputMode="numeric" pattern="[1-9][0-9]{5}" required maxLength={6} value={form.postalCode} onChange={(event) => updateField('postalCode', event.target.value)} className="mt-1.5 min-h-12 w-full border border-border bg-surface px-3 text-base outline-none focus:border-gold" />
                   </label>
                 </div>
                 <button type="submit" disabled={busy} className="min-h-11 w-full bg-ink py-3 text-xs font-medium uppercase tracking-[0.14em] text-cream transition-colors hover:bg-gold disabled:cursor-wait disabled:opacity-60 sm:col-span-2">
@@ -421,7 +419,7 @@ export default function CheckoutModal() {
                     </button>
                     {!paymentSdkReady && <p className="mt-2 text-center text-[11px] text-muted">{sdkError ? 'Payment window unavailable. Check your connection.' : 'Loading secure payment…'}</p>}
                     {attempt && ['creating', 'pending', 'authorized', 'uncertain', 'reconciliation_required'].includes(attempt.status) && (
-                      <button type="button" onClick={() => void refreshAttempt(attempt.attemptId)} className="mt-3 w-full border border-border bg-white py-3 text-[11px] uppercase tracking-[0.1em] text-ink">Check payment status</button>
+                      <button type="button" onClick={() => void refreshAttempt(attempt.attemptId)} className="mt-3 w-full border border-border bg-surface py-3 text-[11px] uppercase tracking-[0.1em] text-ink">Check payment status</button>
                     )}
                   </>
                 ) : (

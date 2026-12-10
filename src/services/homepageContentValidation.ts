@@ -91,8 +91,9 @@ function readCopyItems(
   value: unknown,
   label: string,
   count: number,
+  maxCount = count,
 ): Array<{ title: string; description: string }> {
-  if (!Array.isArray(value) || value.length !== count) {
+  if (!Array.isArray(value) || value.length < count || value.length > maxCount) {
     throw new TypeError(`Homepage content contains invalid ${label}.`)
   }
   return value.map((item) => {
@@ -172,7 +173,7 @@ export function validateHomepageContent(value: unknown): HomepageContent | null 
       secondaryCtaLabel: readText(gifting.secondaryCtaLabel, 'secondary gifting CTA label', 80),
       secondaryCtaHref: readHref(gifting.secondaryCtaHref, 'secondary gifting CTA link'),
       image: readMedia(gifting.image, 'gifting'),
-      steps: readCopyItems(gifting.steps, 'gifting steps', 3),
+      steps: readCopyItems(gifting.steps, 'gifting steps', 3, 5),
     },
     craftsmanship: {
       eyebrow: readText(craftsmanship.eyebrow, 'craftsmanship eyebrow', 180),

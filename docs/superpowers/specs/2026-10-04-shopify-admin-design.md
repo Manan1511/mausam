@@ -1,4 +1,6 @@
-# Mausam Shopify storefront and content admin
+# Historical Mausam Shopify storefront and content admin design
+
+> Superseded by the approved Hostinger commerce refactor. Retained for historical context; it is not current architecture authority. See [the current Hostinger runbook](../../HOSTINGER_SETUP.md) and [HOSTINGER+ADMIN.md](../../../HOSTINGER+ADMIN.md).
 
 **Status:** Approved by user on 2026-10-04.
 **Date:** 2026-10-04
