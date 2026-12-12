@@ -362,6 +362,21 @@
     animation: floatSlow 4s ease-in-out infinite;
   }
 
+  /* Endless horizontal drift: the track holds two identical copies, so -50% loops without a jump. */
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  .marquee-track {
+    width: max-content;
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
   /* Hide scrollbar on mobile while keeping it scrollable */
   .no-scrollbar {
     scrollbar-width: none;
@@ -386,5 +401,11 @@
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }
