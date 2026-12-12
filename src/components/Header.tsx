@@ -8,11 +8,7 @@ import { Icon } from './ui/icons'
 
 const DRAWER_LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/#shop', label: 'Shop all' },
-  { href: '/#shop/candles', label: 'Candles' },
-  { href: '/#shop/bouquets', label: 'Bouquets' },
-  { href: '/#shop/diffusers', label: 'Diffusers' },
-  { href: '/#shop/home-decor', label: 'Home décor' },
+  { href: '/#shop', label: 'Shop' },
   { href: '/gifting', label: 'Gifting' },
   { href: '/workshops', label: 'Book a workshop' },
   { href: '/account', label: 'My account' },
