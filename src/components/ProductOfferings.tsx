@@ -50,8 +50,8 @@ export default function ProductOfferings() {
 
         <div key={active} id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-${active}`} className="mt-8 grid grid-cols-2 gap-x-2 gap-y-6 sm:mt-10 sm:gap-x-3 lg:grid-cols-4">
           {status === 'loading'
-            ? Array.from({ length: 4 }, (_, index) => <div key={index} aria-hidden="true"><div className="aspect-[6/7] bg-beige" /><div className="mx-auto mt-3 h-5 w-2/3 rounded bg-beige" /></div>)
-            : products.map((product, index) => <div key={product.id} className="animate-rise" style={{ '--rise-delay': `${index * 80}ms` } as React.CSSProperties}><ProductTile product={product} rounded={false} centered showPrice={false} showCart={false} sizes="(max-width: 1024px) 50vw, 25vw" /></div>)}
+            ? Array.from({ length: 4 }, (_, index) => <div key={index} aria-hidden="true"><div className="aspect-[6/7] rounded-xl bg-beige" /><div className="mx-auto mt-3 h-5 w-2/3 rounded bg-beige" /></div>)
+            : products.map((product, index) => <div key={product.id} className="animate-rise" style={{ '--rise-delay': `${index * 80}ms` } as React.CSSProperties}><ProductTile product={product} centered showPrice={false} showCart={false} sizes="(max-width: 1024px) 50vw, 25vw" /></div>)}
         </div>
 
         <div className="mt-10 text-center">

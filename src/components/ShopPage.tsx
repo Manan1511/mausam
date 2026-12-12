@@ -221,7 +221,7 @@ export default function ShopPage({
         ) : (
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {filteredProducts.map((product) => (
-              <ProductTile key={product.id} product={product} rounded={false} showCart={false}sizes="(max-width: 640px) 50vw, (max-width: 1280px) 25vw, 20vw" />
+              <ProductTile key={product.id} product={product} showCart={false}sizes="(max-width: 640px) 50vw, (max-width: 1280px) 25vw, 20vw" />
             ))}
           </div>
         )}

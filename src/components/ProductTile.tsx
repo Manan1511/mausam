@@ -10,7 +10,7 @@ import { Icon } from './ui/icons'
  * cart button to the product page so a variant is always chosen on purpose.
  * Pass tabIndex={-1} for decorative loop copies.
  */
-export default function ProductTile({ product, sizes, tabIndex, rounded = true, showPrice = true, showCart = true, centered = false }: { product: StoreProduct; sizes: string; tabIndex?: number; rounded?: boolean; showPrice?: boolean; showCart?: boolean; centered?: boolean }) {
+export default function ProductTile({ product, sizes, tabIndex, showPrice = true, showCart = true, centered = false }: { product: StoreProduct; sizes: string; tabIndex?: number; showPrice?: boolean; showCart?: boolean; centered?: boolean }) {
   const { addFeedback, addToBag, cartItem, maximumQuantity, isCartMutating, increaseQuantity, decreaseQuantity, canAdd } = useProductVariant(product)
   const cover = getProductGallery(product.images, product.image)[0]
   const { min, max } = product.priceRange
@@ -23,7 +23,7 @@ export default function ProductTile({ product, sizes, tabIndex, rounded = true, 
 
   return (
     <article className="group flex h-full min-w-0 flex-col">
-      <a href={href} tabIndex={-1} aria-hidden="true" className={`block overflow-hidden bg-beige ${centered ? 'aspect-[6/7]' : rounded ? 'aspect-[4/5]' : 'aspect-[3/4]'} ${rounded ? 'rounded-xl' : ''}`}>
+      <a href={href} tabIndex={-1} aria-hidden="true" className={`block overflow-hidden bg-beige ${centered ? 'aspect-[6/7]' : 'aspect-[4/5]'} rounded-xl`}>
         {cover && (
           <img
             {...responsiveImageAttributes(cover, sizes)}
