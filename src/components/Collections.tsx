@@ -10,7 +10,7 @@ export default function Collections() {
   return (
     <section aria-labelledby="collections-heading" className="bg-cream py-14 sm:py-20">
       <div className="mx-auto max-w-[1100px] px-4 sm:px-8">
-        <SectionHeading id="collections-heading" title="Our Collections" />
+        <SectionHeading id="collections-heading" title="More Collections" />
         <p className="mb-0 mt-3 text-center text-base text-ink/80">Explore our handcrafted ranges.</p>
         <div className="mt-7 grid grid-cols-1 gap-3 sm:mt-9 sm:grid-cols-2 sm:gap-3">
           {COLLECTIONS.map((collection) => (
