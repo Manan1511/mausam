@@ -6,6 +6,7 @@ import { storefrontApi } from '../services/storefrontApi'
 import { parseShopSearchHash, shopCategoryHash, shopSearchHash, type ShopCategory } from './productGallery'
 import ProductTile from './ProductTile'
 import Button from './ui/Button'
+import Collections from './Collections'
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc'
 type AvailabilityFilter = 'all' | 'in-stock'
@@ -223,6 +224,7 @@ export default function ShopPage({
           </div>
         </div>}
       </div>
+      {!isGiftingPage && <Collections all />}
     </div>
   )
 }
