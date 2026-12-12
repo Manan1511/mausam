@@ -12,16 +12,16 @@ const MORE = [
 
 /**
  * Collection tiles. By default the "More Collections" page (#all-collections, reached from the homepage's
- * "Discover More") with the ranges the homepage tabs don't cover; `all` adds candles and bouquets for the shop page.
+ * "Discover More") with the ranges the homepage tabs don't cover; `all` adds candles and bouquets for the shop page, where `current` leaves out the range already open.
  */
-export default function Collections({ all = false }: { all?: boolean }) {
-  const collections = all ? [...FEATURED, ...MORE] : MORE
+export default function Collections({ all = false, current }: { all?: boolean; current?: string }) {
+  const collections = (all ? [...FEATURED, ...MORE] : MORE).filter((collection) => collection.id !== current)
   return (
     <section aria-labelledby="collections-heading" className="bg-cream py-14 sm:py-20">
       <div className="mx-auto max-w-[1100px] px-4 sm:px-8">
         <SectionHeading id="collections-heading" title={all ? 'Our Collections' : 'More Collections'} />
         <p className="mb-0 mt-3 text-center text-base text-ink/80">Explore our handcrafted ranges.</p>
-        <div className="mt-7 grid grid-cols-1 gap-3 sm:mt-9 sm:grid-cols-2 sm:gap-3">
+        <div className="mt-7 grid grid-cols-1 gap-3 sm:mt-9 sm:grid-cols-2 sm:gap-3 sm:[&>a:last-child:nth-child(odd)]:col-span-2">
           {collections.map((collection) => (
             <a key={collection.id} href={`#shop/${collection.id}`} className="group relative block aspect-[16/7] min-w-0 overflow-hidden rounded-2xl bg-beige focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:aspect-[5/2]">
               <img src={collection.image} alt={collection.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />

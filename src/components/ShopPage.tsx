@@ -224,7 +224,7 @@ export default function ShopPage({
           </div>
         </div>}
       </div>
-      {!isGiftingPage && <Collections all />}
+      {!isGiftingPage && <Collections all current={category} />}
     </div>
   )
 }
