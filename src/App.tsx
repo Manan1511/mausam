@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Testimonials from './components/Testimonials'
 import ProductOfferings from './components/ProductOfferings'
+import Story from './components/Story'
 import Movements from './components/Movements'
 import Collections from './components/Collections'
 import WorkshopBooking from './components/WorkshopBooking'
@@ -157,6 +158,7 @@ function StorefrontPage({
                 </p>
               )}
               <Hero />
+              <Reveal><Story /></Reveal>
               <Reveal><ProductOfferings /></Reveal>
               <Reveal><Collections /></Reveal>
               <Reveal><Movements /></Reveal>
