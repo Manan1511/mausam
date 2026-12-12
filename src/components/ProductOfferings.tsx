@@ -55,7 +55,7 @@ export default function ProductOfferings() {
         </div>
 
         <div className="mt-10 text-center">
-          <Button href={`#shop/${active}`} variant="solid">Discover More <Icon name="candle" className="h-[18px] w-[18px]" /></Button>
+          <Button href="#all-collections" variant="solid">Discover More <Icon name="candle" className="h-[18px] w-[18px]" /></Button>
         </div>
       </div>
     </section>

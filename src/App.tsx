@@ -68,7 +68,7 @@ function StorefrontApp({ productHandle, isWorkshopPage, isGiftingPage }: { produ
     const handleHashChange = () => {
       const newHash = window.location.hash.toLowerCase()
       setHash(newHash)
-      if (newHash && !newHash.startsWith('#shop') && newHash !== '#') {
+      if (newHash && !newHash.startsWith('#shop') && newHash !== '#all-collections' && newHash !== '#') {
         setTimeout(() => {
           const el = document.querySelector(newHash)
           if (el) {
@@ -76,7 +76,7 @@ function StorefrontApp({ productHandle, isWorkshopPage, isGiftingPage }: { produ
           }
         }, 50)
       } else {
-        // Shop pages (#shop/...) and the bare homepage are views of their own, not in-page anchors: start at the top.
+        // Shop pages (#shop/...), the collections page and the bare homepage are views of their own, not in-page anchors: start at the top.
         window.scrollTo({ top: 0, behavior: 'instant' })
       }
     }
@@ -99,17 +99,19 @@ function StorefrontApp({ productHandle, isWorkshopPage, isGiftingPage }: { produ
   }, [])
 
   const isShop = hash.startsWith('#shop')
+  const isCollections = hash === '#all-collections'
   const shopCategory: ShopCategory = parseShopCategoryHash(hash)
 
   return (
     <CartProvider>
-      <StorefrontPage isShop={isShop} shopCategory={shopCategory} productHandle={productHandle} isWorkshopPage={isWorkshopPage} isGiftingPage={isGiftingPage} navigateToHome={navigateToHome} />
+      <StorefrontPage isShop={isShop} isCollections={isCollections} shopCategory={shopCategory} productHandle={productHandle} isWorkshopPage={isWorkshopPage} isGiftingPage={isGiftingPage} navigateToHome={navigateToHome} />
     </CartProvider>
   )
 }
 
 function StorefrontPage({
   isShop,
+  isCollections,
   shopCategory,
   productHandle,
   isWorkshopPage,
@@ -117,6 +119,7 @@ function StorefrontPage({
   navigateToHome,
 }: {
   isShop: boolean
+  isCollections: boolean
   shopCategory: ShopCategory
   productHandle: string | null
   isWorkshopPage: boolean
@@ -138,6 +141,8 @@ function StorefrontPage({
             <WorkshopPage />
           ) : productHandle !== null ? (
             <ProductPage handle={productHandle} onNavigateHome={navigateToHome} />
+          ) : isCollections ? (
+            <main><Collections /></main>
           ) : isShop || isGiftingPage ? (
             <ShopPage
               category={isGiftingPage ? 'all' : shopCategory}
@@ -160,7 +165,6 @@ function StorefrontPage({
               <Hero />
               <Reveal><Story /></Reveal>
               <Reveal><ProductOfferings /></Reveal>
-              <Reveal><Collections /></Reveal>
               <Reveal><Movements /></Reveal>
               <Reveal><WorkshopBooking /></Reveal>
               <Reveal><GiftingAtelier /></Reveal>

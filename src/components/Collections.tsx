@@ -1,13 +1,16 @@
 import SectionHeading from './ui/SectionHeading'
 
 const COLLECTIONS = [
+  { id: 'candles', title: 'Candles', image: '/images/products/candle-marigold-urli.webp', alt: 'Marigold floral candle in a scalloped urli' },
+  { id: 'bouquets', title: 'Bouquets', image: '/images/products/bouquet-english-roses.webp', alt: 'Everlasting rose bouquet in pink and peach tones' },
   { id: 'diffusers', title: 'Diffusers', image: '/images/products/category-diffusers-cover.webp', alt: 'Glass hanging diffusers with wooden caps and scent labels' },
   { id: 'home-decor', title: 'Home décor', image: '/images/products/candle-curated-box.webp', alt: 'Floral candle styled like a lotus pond in a gift box' },
 ] as const
 
+/** Own page at #all-collections, reached from the homepage's "Discover More". */
 export default function Collections() {
   return (
-    <section id="collections-grid" aria-labelledby="collections-heading" className="scroll-mt-28 bg-cream py-14 sm:py-20">
+    <section aria-labelledby="collections-heading" className="bg-cream py-14 sm:py-20">
       <div className="mx-auto max-w-[1100px] px-4 sm:px-8">
         <SectionHeading id="collections-heading" title="Our Collections" />
         <p className="mb-0 mt-3 text-center text-base text-ink/80">Explore our handcrafted ranges.</p>
