@@ -26,15 +26,6 @@ const CATEGORY_COPY: Record<ProductCategory, { label: string }> = {
   'home-decor': { label: 'Home Décor' },
 }
 
-const categoryTabs: { id: ShopCategory; label: string; href: string }[] = [
-  { id: 'all', label: 'All Creations', href: shopCategoryHash('all') },
-  ...(['candles', 'bouquets', 'diffusers', 'home-decor'] as const).map((id) => ({
-    id,
-    label: CATEGORY_COPY[id].label,
-    href: shopCategoryHash(id),
-  })),
-]
-
 interface ShopPageProps {
   category: ShopCategory
   isGiftingPage?: boolean
@@ -105,10 +96,6 @@ export default function ShopPage({
   )), [categoryProducts, availability, priceFilter])
   const title = isGiftingPage ? homepageContent?.gifting.title ?? 'Thoughtful Gifts & Keepsakes' : category === CATEGORY_ALL ? 'Shop' : CATEGORY_COPY[category].label
 
-  const categoryCount = (selected: ShopCategory) => mode !== 'preview' ? (counts?.[selected] ?? '—') : selected === CATEGORY_ALL
-    ? products.length
-    : products.filter((product) => product.category === selected).length
-
   const selectClass = 'min-h-11 appearance-none border-0 bg-transparent py-2 pl-1 pr-6 font-serif text-lg text-ink focus:outline-2 focus:outline-offset-2 focus:outline-ink'
   const chevron = <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-ink"><path d="m4 7 6 6 6-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
 
@@ -156,25 +143,7 @@ export default function ShopPage({
           )}
         </form>
 
-        <div className="flex w-full items-center gap-6 overflow-x-auto no-scrollbar pb-1">
-          {categoryTabs.map((tab) => {
-            const isActive = category === tab.id
-            return (
-              <a
-                key={tab.id}
-                href={isGiftingPage ? `/${tab.href}` : tab.href}
-                onClick={() => { if (!isGiftingPage) setPage(0) }}
-                aria-current={isActive ? 'page' : undefined}
-                className={`inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-0 font-serif text-lg no-underline transition-colors ${isActive ? 'border-maroon text-ink' : 'border-transparent text-ink/70 hover:text-ink'}`}
-              >
-                <span>{tab.label}</span>
-                <span className="text-xs tabular-nums text-muted">{status === 'loading' && products.length === 0 ? '—' : categoryCount(tab.id)}</span>
-              </a>
-            )
-          })}
-        </div>
-
-        <div className="mb-6 mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-y border-border py-1">
+        <div className="mb-6 mt-2 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-y border-border py-1">
           <div className="flex flex-wrap items-center gap-x-5">
             <span className="font-serif text-lg text-ink">Filter:</span>
             <span className="relative">
