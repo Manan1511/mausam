@@ -9,7 +9,6 @@ import { Icon } from './ui/icons'
 const DRAWER_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/#shop', label: 'Shop' },
-  { href: '/gifting', label: 'Gifting' },
   { href: '/workshops', label: 'Book a workshop' },
   { href: '/account', label: 'My account' },
 ]
