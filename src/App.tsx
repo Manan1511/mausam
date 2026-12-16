@@ -179,7 +179,7 @@ function StorefrontPage({
           </div>
         </div>
 
-        <Footer showServices={isWorkshopPage || productHandle !== null || isShop || isCollections || isGiftingPage} />
+        <Footer />
         <CartDrawer />
         <CheckoutModal />
     </div>

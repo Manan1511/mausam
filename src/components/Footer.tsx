@@ -5,7 +5,7 @@ import { storefrontApi } from '../services/storefrontApi'
 import { useCart } from '../context/cartContextDef'
 import type { PublicStoreSettings } from '../types/commerce'
 import Button from './ui/Button'
-import { Icon, type IconName } from './ui/icons'
+import { Icon } from './ui/icons'
 
 function whatsappHref(value: string): string {
   if (value.startsWith('https://')) return value
@@ -13,8 +13,7 @@ function whatsappHref(value: string): string {
   return `https://wa.me/${digits}`
 }
 
-/** `showServices` adds the four-service strip under the help banner; the homepage leaves it out. */
-export default function Footer({ showServices = true }: { showServices?: boolean }) {
+export default function Footer() {
   const { mode } = useCart()
   const [settings, setSettings] = useState<PublicStoreSettings['contact'] | null>(null)
   const [settingsUnavailable, setSettingsUnavailable] = useState(false)
@@ -56,12 +55,6 @@ export default function Footer({ showServices = true }: { showServices?: boolean
   const contactHref = settings?.email ? `mailto:${settings.email}` : whatsappUsable && settings?.whatsapp ? whatsappHref(settings.whatsapp) : '/workshops'
   const contactExternal = contactHref.startsWith('https://')
 
-  const services: Array<{ icon: IconName; title: string; text: string }> = [
-    { icon: 'candle', title: 'Handcrafted Candles', text: 'Sculptural soy candles, poured by hand.' },
-    { icon: 'cap', title: 'Candle Workshops', text: 'Learn, create and take home your own.' },
-    { icon: 'gift', title: 'Custom Gifting', text: 'Bespoke gifts for every occasion.' },
-    { icon: 'bag', title: 'Everlasting Bouquets', text: 'Floral keepsakes made to last.' },
-  ]
   const linkClass = 'inline-flex min-h-9 items-center text-sm text-white/85 transition-all duration-200 hover:translate-x-1 hover:text-white'
   const headingClass = 'm-0 mb-3 text-xs font-medium uppercase tracking-[0.22em] text-white'
 
@@ -82,19 +75,6 @@ export default function Footer({ showServices = true }: { showServices?: boolean
           </div>
         </section>
 
-        {showServices && (
-          <ul className="m-0 grid list-none grid-cols-1 gap-y-6 p-0 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
-            {services.map((item, index) => (
-              <li key={item.title} className={`flex items-center gap-4 lg:px-8 ${index > 0 ? 'lg:border-l lg:border-border' : 'lg:pl-0'}`}>
-                <Icon name={item.icon} className="h-8 w-8 shrink-0 text-ink" />
-                <div>
-                  <p className="m-0 font-serif text-xl font-medium text-ink">{item.title}</p>
-                  <p className="m-0 mt-0.5 text-sm text-muted">{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
 
         <div className="grid gap-8 border-t border-border py-10 md:grid-cols-[1fr_1.3fr_1fr] md:items-center md:gap-0">
           <div className="text-center md:text-left">
