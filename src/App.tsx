@@ -5,6 +5,8 @@ import Hero from './components/Hero'
 import Testimonials from './components/Testimonials'
 import ProductOfferings from './components/ProductOfferings'
 import Story from './components/Story'
+import Metrics from './components/Metrics'
+import BrandCollaborations from './components/BrandCollaborations'
 import Movements from './components/Movements'
 import Collections from './components/Collections'
 import WorkshopBooking from './components/WorkshopBooking'
@@ -166,16 +168,18 @@ function StorefrontPage({
               <Reveal><Story /></Reveal>
               <Reveal><ProductOfferings /></Reveal>
               <Reveal><Movements /></Reveal>
-              <Reveal><WorkshopBooking /></Reveal>
+              <WorkshopBooking />
               <Reveal><GiftingAtelier /></Reveal>
-              <Reveal><Testimonials /></Reveal>
+              <Metrics />
+              <Reveal><BrandCollaborations /></Reveal>
+              <Testimonials />
               </>}
             </main>
           )}
           </div>
         </div>
 
-        <Footer />
+        <Footer showServices={isWorkshopPage || productHandle !== null || isShop || isCollections || isGiftingPage} />
         <CartDrawer />
         <CheckoutModal />
     </div>

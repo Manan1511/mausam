@@ -13,7 +13,8 @@ function whatsappHref(value: string): string {
   return `https://wa.me/${digits}`
 }
 
-export default function Footer() {
+/** `showServices` adds the four-service strip under the help banner; the homepage leaves it out. */
+export default function Footer({ showServices = true }: { showServices?: boolean }) {
   const { mode } = useCart()
   const [settings, setSettings] = useState<PublicStoreSettings['contact'] | null>(null)
   const [settingsUnavailable, setSettingsUnavailable] = useState(false)
@@ -81,17 +82,19 @@ export default function Footer() {
           </div>
         </section>
 
-        <ul className="m-0 grid list-none grid-cols-1 gap-y-6 p-0 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
-          {services.map((item, index) => (
-            <li key={item.title} className={`flex items-center gap-4 lg:px-8 ${index > 0 ? 'lg:border-l lg:border-border' : 'lg:pl-0'}`}>
-              <Icon name={item.icon} className="h-8 w-8 shrink-0 text-ink" />
-              <div>
-                <p className="m-0 font-serif text-xl font-medium text-ink">{item.title}</p>
-                <p className="m-0 mt-0.5 text-sm text-muted">{item.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        {showServices && (
+          <ul className="m-0 grid list-none grid-cols-1 gap-y-6 p-0 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+            {services.map((item, index) => (
+              <li key={item.title} className={`flex items-center gap-4 lg:px-8 ${index > 0 ? 'lg:border-l lg:border-border' : 'lg:pl-0'}`}>
+                <Icon name={item.icon} className="h-8 w-8 shrink-0 text-ink" />
+                <div>
+                  <p className="m-0 font-serif text-xl font-medium text-ink">{item.title}</p>
+                  <p className="m-0 mt-0.5 text-sm text-muted">{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
 
         <div className="grid gap-8 border-t border-border py-10 md:grid-cols-[1fr_1.3fr_1fr] md:items-center md:gap-0">
           <div className="text-center md:text-left">

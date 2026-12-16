@@ -16,6 +16,7 @@
   --color-maroon: #5c1a1b;
   --color-cocoa: #4a2516;
   --color-tan: #80593c;
+  --color-sand: #e8c9a0;
 }
 
 @layer base {
@@ -370,6 +371,10 @@
   .marquee-track {
     width: max-content;
     animation: marquee var(--marquee-duration, 40s) linear infinite;
+  }
+
+  .marquee-reverse .marquee-track {
+    animation-direction: reverse;
   }
 
   .marquee:hover .marquee-track,
