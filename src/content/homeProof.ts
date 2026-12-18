@@ -87,12 +87,12 @@ export const movements: MovementClip[] = [
   { title: 'Everlasting bouquets', poster: '/images/products/bouquet-english-roses.webp' },
 ]
 
-// Stand-in photos until the real workshop photos arrive: put them in
-// public/images/workshops/ and list them here (the first five become the stacked workshop cards).
+// Photos from Mausam's own candle workshops, kept in public/images/workshops/. The first five become the
+// stacked workshop cards (the last one listed lands on top).
 export const workshopCollage: CollageImage[] = [
-  { src: '/images/products/hero-lifestyle.webp', alt: 'Candles and floral keepsakes styled on a mirrored tray', label: 'Styled Keepsakes' },
-  { src: '/images/products/candle-floating-petal.webp', alt: 'A botanical candle held in a glass vessel', label: 'Botanical Candles' },
-  { src: '/images/products/bouquet-keepsake-arrangement.webp', alt: 'A preserved rose keepsake arrangement with pearls', label: 'Keepsake Roses' },
-  { src: '/images/products/candle-lotus-urli.webp', alt: 'A pink lotus candle in a scalloped vessel', label: 'Lotus Urli' },
-  { src: '/images/products/bouquet-english-roses.webp', alt: 'A bouquet of soft pink roses and dried flowers in a woven basket', label: 'Rose Bouquets' },
+  { src: '/images/workshops/table-overhead.webp', alt: 'Guests at a long table making candles together, seen from above', label: 'Hands-on Sessions' },
+  { src: '/images/workshops/design-your-own.webp', alt: 'A "Come design your own candle" sign beside finished candles', label: 'Design Your Own' },
+  { src: '/images/workshops/pouring.webp', alt: 'A guest decorating a candle at the workshop table', label: 'Pour & Decorate' },
+  { src: '/images/workshops/crafting.webp', alt: 'A guest shaping candle flowers at the workshop table', label: 'Made by Hand' },
+  { src: '/images/workshops/guests-with-candles.webp', alt: 'Two guests holding the candles they made', label: 'Made by You' },
 ]
