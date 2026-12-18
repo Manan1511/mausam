@@ -25,8 +25,6 @@ export interface BrandPartner {
   name: string
   /** Transparent logo under /public/images/brands/. */
   logo: string
-  /** Stars out of 5; halves allowed (4.5). */
-  rating: number
 }
 
 export interface HomeMetric {
@@ -63,13 +61,13 @@ export const testimonials: Testimonial[] = [
   { source: 'customer', author: 'Vivek J.', rating: 4, text: 'Good quality and the colours match the photos exactly. Would happily order again.' },
 ]
 
-/** MOCK ratings (4–5 stars, varied) until the brands confirm their own. Logos are processed from the supplied photos. */
+/** Brands Mausam has worked with. Logos are processed from the supplied photos. */
 export const brandPartners: BrandPartner[] = [
-  { name: 'Eden Allied Services', logo: '/images/brands/eden-allied-services.webp', rating: 4.5 },
-  { name: 'Rajhans', logo: '/images/brands/rajhans.webp', rating: 5 },
-  { name: 'Shipra', logo: '/images/brands/shipra.webp', rating: 4 },
-  { name: 'HK', logo: '/images/brands/hk.webp', rating: 4.5 },
-  { name: 'Tyaani Jewellery', logo: '/images/brands/tyaani-jewellery.webp', rating: 5 },
+  { name: 'Eden Allied Services', logo: '/images/brands/eden-allied-services.webp' },
+  { name: 'Rajhans', logo: '/images/brands/rajhans.webp' },
+  { name: 'Shipra', logo: '/images/brands/shipra.webp' },
+  { name: 'HK', logo: '/images/brands/hk.webp' },
+  { name: 'Tyaani Jewellery', logo: '/images/brands/tyaani-jewellery.webp' },
 ]
 
 /** Numbers shown above the brand collaborations. Update them as the business grows. */

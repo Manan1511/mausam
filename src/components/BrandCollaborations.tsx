@@ -2,7 +2,6 @@ import { brandPartners } from '../content/homeProof'
 import type { BrandPartner } from '../content/homeProof'
 import Marquee from './ui/Marquee'
 import SectionHeading from './ui/SectionHeading'
-import Stars from './ui/Stars'
 
 function BrandCard({ brand }: { brand: BrandPartner }) {
   return (
@@ -10,15 +9,12 @@ function BrandCard({ brand }: { brand: BrandPartner }) {
       <div className="flex h-24 w-full items-center justify-center sm:h-28">
         <img src={brand.logo} alt={brand.name} loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
       </div>
-      <figcaption className="mt-5 flex items-center gap-2">
-        <Stars rating={brand.rating} className="h-4 w-4" />
-        <span className="text-sm tabular-nums text-muted">{brand.rating.toFixed(1)}</span>
-      </figcaption>
+      <figcaption className="mt-5 text-center text-sm font-medium uppercase tracking-[0.14em] text-ink">{brand.name}</figcaption>
     </figure>
   )
 }
 
-/** Logos of the brands Mausam has worked with, drifting sideways, each with the rating they gave. Hidden when the list is empty. */
+/** Logos of the brands Mausam has worked with, drifting sideways, each with its name. Hidden when the list is empty. */
 export default function BrandCollaborations() {
   if (brandPartners.length === 0) return null
 
