@@ -11,6 +11,7 @@ import Movements from './components/Movements'
 import Collections from './components/Collections'
 import WorkshopBooking from './components/WorkshopBooking'
 import Experiences from './components/Experiences'
+import ChristmasCollection from './components/ChristmasCollection'
 import GiftingAtelier from './components/GiftingAtelier'
 import Footer from './components/Footer'
 import Reveal from './components/Reveal'
@@ -167,6 +168,7 @@ function StorefrontPage({
               )}
               <Hero />
               <Reveal><Story /></Reveal>
+              <Reveal><ChristmasCollection /></Reveal>
               <Reveal><ProductOfferings /></Reveal>
               <Reveal><Movements /></Reveal>
               <WorkshopBooking />
