@@ -72,9 +72,10 @@ export const brandPartners: BrandPartner[] = [
 
 /** Numbers shown above the brand collaborations. Update them as the business grows. */
 export const homeMetrics: HomeMetric[] = [
-  { value: 40, suffix: '+', label: 'Handcrafted creations', text: 'Candles, bouquets, diffusers and keepsakes, each one made by hand.' },
+  { value: 100, suffix: '+', label: 'Designs', text: 'Candles, bouquets, diffusers and keepsakes, each one made by hand.' },
+  { value: 100, suffix: '+', label: 'Workshops done', text: 'Candle-making sessions hosted by the atelier.' },
+  { value: 500, suffix: '+', label: 'Satisfied participants', text: 'Guests who have made their own candles with us.' },
   { value: brandPartners.length, suffix: '+', label: 'Brand collaborations', text: 'Brands that have partnered with Mausam Artwork.' },
-  { value: 4, label: 'Collections', text: 'Candles, bouquets, diffusers and home décor.' },
 ]
 
 /**
