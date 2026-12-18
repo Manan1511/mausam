@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useCart } from '../context/cartContextDef'
 import { storefrontApi } from '../services/storefrontApi'
+import { CONTACT } from '../content/contact'
 
 const WORKSHOP_MESSAGE = "Hi, I'm interested in booking a Mausam workshop. Could you share details about upcoming sessions?"
 
@@ -54,27 +55,29 @@ function workshopWhatsappHref(contact: string): string | null {
   return phone ? `https://wa.me/${phone}?text=${encodeURIComponent(WORKSHOP_MESSAGE)}` : null
 }
 
+/** WhatsApp link for workshop enquiries: the number saved in the admin, else the default contact. */
 export function useWorkshopInquiry(): string | null {
   const { mode } = useCart()
-  const [bookingHref, setBookingHref] = useState<string | null>(null)
+  const fallbackHref = workshopWhatsappHref(CONTACT.phone)
+  const [bookingHref, setBookingHref] = useState<string | null>(fallbackHref)
 
   useEffect(() => {
     if (mode === 'preview') {
-      setBookingHref(null)
+      setBookingHref(fallbackHref)
       return
     }
 
     let active = true
     void storefrontApi.getPublicContact()
       .then((settings) => {
-        if (active) setBookingHref(workshopWhatsappHref(settings.whatsapp))
+        if (active) setBookingHref(workshopWhatsappHref(settings.whatsapp) ?? fallbackHref)
       })
       .catch(() => {
-        if (active) setBookingHref(null)
+        if (active) setBookingHref(fallbackHref)
       })
 
     return () => { active = false }
-  }, [mode])
+  }, [mode, fallbackHref])
 
   return bookingHref
 }

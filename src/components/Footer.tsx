@@ -4,6 +4,7 @@ import { newsletterApi } from '../services/newsletterApi'
 import { storefrontApi } from '../services/storefrontApi'
 import { useCart } from '../context/cartContextDef'
 import type { PublicStoreSettings } from '../types/commerce'
+import { CONTACT } from '../content/contact'
 import Button from './ui/Button'
 import { Icon } from './ui/icons'
 
@@ -16,7 +17,6 @@ function whatsappHref(value: string): string {
 export default function Footer() {
   const { mode } = useCart()
   const [settings, setSettings] = useState<PublicStoreSettings['contact'] | null>(null)
-  const [settingsUnavailable, setSettingsUnavailable] = useState(false)
   const [email, setEmail] = useState('')
   const [newsletterMessage, setNewsletterMessage] = useState<string | null>(null)
   const [newsletterError, setNewsletterError] = useState<string | null>(null)
@@ -30,7 +30,7 @@ export default function Footer() {
         const publicSettings = await storefrontApi.getPublicContact()
         if (active) setSettings(publicSettings)
       } catch {
-        if (active) setSettingsUnavailable(true)
+        // The default contact details stay in place.
       }
     })
     return () => { active = false }
@@ -52,7 +52,9 @@ export default function Footer() {
   }
 
   const whatsappUsable = settings?.whatsapp && !settings.whatsapp.replace(/\D/g, '').endsWith('9876543210')
-  const contactHref = settings?.email ? `mailto:${settings.email}` : whatsappUsable && settings?.whatsapp ? whatsappHref(settings.whatsapp) : '/workshops'
+  const callHref = settings?.phone ? `tel:${settings.phone.replace(/[^+\d]/g, '')}` : CONTACT.phoneHref
+  const chatHref = whatsappUsable && settings?.whatsapp ? whatsappHref(settings.whatsapp) : CONTACT.whatsappHref
+  const contactHref = settings?.email ? `mailto:${settings.email}` : chatHref
   const contactExternal = contactHref.startsWith('https://')
 
   const linkClass = 'inline-flex min-h-9 items-center text-sm text-white/85 transition-all duration-200 hover:translate-x-1 hover:text-white'
@@ -68,6 +70,10 @@ export default function Footer() {
             <div>
               <h2 id="footer-help" className="m-0 font-serif text-3xl font-medium text-white sm:text-4xl">We&apos;re Here to Help</h2>
               <p className="mb-5 mt-2 max-w-[32ch] font-serif text-lg leading-snug text-white/90">Questions about our candles, workshops or custom orders? We&apos;d love to hear from you.</p>
+              <p className="mb-5 mt-0 font-serif text-lg leading-snug text-white/90">
+                {CONTACT.name}, {CONTACT.city}<br />
+                <a href={callHref} className="lining-nums text-white underline decoration-white/50 underline-offset-4 hover:decoration-white">{settings?.phone || CONTACT.phoneDisplay}</a>
+              </p>
               <Button href={contactHref} variant="outline" className="min-h-10 border-white/80 px-5 text-sm text-white hover:bg-white hover:text-ink" {...(contactExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                 Contact Us <Icon name="arrowUpRight" className="h-4 w-4" />
               </Button>
@@ -136,10 +142,9 @@ export default function Footer() {
               <a href="/policies/returns" className={linkClass}>Returns &amp; refunds</a>
               <a href="/policies/privacy" className={linkClass}>Privacy Policy</a>
               <a href="/policies/terms" className={linkClass}>Terms &amp; Conditions</a>
-              {settings?.phone && <a href={`tel:${settings.phone.replace(/[^+\d]/g, '')}`} className={linkClass}>Call the atelier</a>}
-              {whatsappUsable && settings?.whatsapp && <a href={whatsappHref(settings.whatsapp)} target="_blank" rel="noopener noreferrer" className={linkClass}>WhatsApp</a>}
+              <a href={callHref} className={linkClass}>Call the atelier</a>
+              <a href={chatHref} target="_blank" rel="noopener noreferrer" className={linkClass}>WhatsApp</a>
             </div>
-            {settingsUnavailable && mode !== 'preview' && <p className="mb-0 mt-2 text-xs text-white/70" role="status">Customer care details are temporarily unavailable.</p>}
           </nav>
         </div>
         <p className="mx-auto mb-0 mt-8 max-w-[1440px] text-xs text-white/70">© 2026 Mausam Artwork. All rights reserved.</p>
