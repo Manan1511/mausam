@@ -31,7 +31,7 @@ export default function Hero() {
         <source srcSet={mobileImage} media="(max-width: 767px)" />
         <img src={mainImage} alt={alt} fetchPriority="high" decoding="async" className="animate-hero-zoom absolute inset-0 -z-10 h-full w-full object-cover" />
       </picture>
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-cocoa/50 via-cocoa/45 to-cocoa/55" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-cocoa/10 bg-[radial-gradient(ellipse_60%_65%_at_50%_50%,rgba(58,31,23,0.62),transparent)]" />
 
       <div className="px-6 py-14 text-center text-white">
         <p className="animate-rise m-0 flex items-center justify-center gap-4 text-xs font-medium uppercase tracking-[0.4em] text-white/95 sm:text-sm">
