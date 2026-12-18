@@ -3,7 +3,7 @@ import { workshopCollage } from '../content/homeProof'
 import Button from './ui/Button'
 
 const TITLE_LINES = ['Create', 'Your Own', 'Candle']
-const TITLE_COLOURS = ['text-[#d4a05a]', 'text-cream', 'text-[#d4a05a]']
+const TITLE_COLOURS = ['text-gold', 'text-[#dcb67f]', 'text-gold']
 /** Resting tilt (deg) and sideways nudge (% of card width) of each stacked card, bottom to top. */
 const TILTS = [-10, 6, -5, 4, -2]
 const NUDGES = [-6, 5, -3, 4, 0]
@@ -65,7 +65,7 @@ export default function WorkshopBooking() {
   if (cards.length === 0) return null
 
   return (
-    <section ref={sectionRef} id="workshops" aria-labelledby="workshop-booking-heading" className="relative h-[400svh] scroll-mt-28 bg-cocoa motion-reduce:h-auto">
+    <section ref={sectionRef} id="workshops" aria-labelledby="workshop-booking-heading" className="relative h-[400svh] scroll-mt-28 bg-beige motion-reduce:h-auto">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <h2 id="workshop-booking-heading" className="absolute inset-0 m-0 flex select-none flex-col items-center justify-between pb-44 pt-28 font-serif font-medium uppercase leading-[0.9] tracking-[-0.01em] text-[min(17vw,26vh)] sm:justify-center sm:pb-0 sm:pt-16">
           {TITLE_LINES.map((line, index) => <span key={line} className={`block ${TITLE_COLOURS[index]}`}>{line}</span>)}
@@ -76,17 +76,17 @@ export default function WorkshopBooking() {
             <figure
               key={card.src}
               data-card
-              className="absolute m-0 aspect-[3/4] w-[48vw] max-w-[320px] sm:w-[62vw] overflow-hidden rounded-3xl border-[6px] border-cream bg-beige shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] will-change-transform"
+              className="absolute m-0 aspect-[3/4] w-[48vw] max-w-[320px] sm:w-[62vw] overflow-hidden rounded-3xl border-[6px] border-surface bg-cream shadow-[0_24px_60px_-20px_rgba(122,98,83,0.45)] will-change-transform"
               style={{ transform: `translate(${NUDGES[index]}%, 0) rotate(${TILTS[index]}deg)` }}
             >
               <img src={card.src} alt={card.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-              <figcaption className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-black/30 px-3 py-2.5 text-center text-xs font-medium uppercase tracking-[0.12em] text-cream backdrop-blur-md sm:text-base">{card.label}</figcaption>
+              <figcaption className="absolute inset-x-3 bottom-3 rounded-xl border border-white/60 bg-surface/75 px-3 py-2.5 text-center text-xs font-medium uppercase tracking-[0.12em] text-ink backdrop-blur-md sm:text-base">{card.label}</figcaption>
             </figure>
           ))}
         </div>
 
-        <div data-cta className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-4 bg-gradient-to-t from-cocoa from-60% to-transparent px-6 pb-8 pt-20 text-center" style={{ opacity: 0 }}>
-          <p className="m-0 max-w-[60ch] font-serif text-xl italic leading-snug text-cream/90 sm:text-2xl">Learn, experiment and create something uniquely yours.</p>
+        <div data-cta className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-4 bg-gradient-to-t from-beige from-60% to-transparent px-6 pb-8 pt-20 text-center" style={{ opacity: 0 }}>
+          <p className="m-0 max-w-[60ch] font-serif text-xl italic leading-snug text-muted sm:text-2xl">Learn, experiment and create something uniquely yours.</p>
           <Button href="/workshops" variant="light">Book a workshop <span aria-hidden="true">→</span></Button>
         </div>
       </div>
