@@ -96,3 +96,32 @@ export const workshopCollage: CollageImage[] = [
   { src: '/images/workshops/crafting.webp', alt: 'A guest shaping candle flowers at the workshop table', label: 'Made by Hand' },
   { src: '/images/workshops/guests-with-candles.webp', alt: 'Two guests holding the candles they made', label: 'Made by You' },
 ]
+
+export interface Experience {
+  title: string
+  text: string
+  image: string
+  alt: string
+  cta: string
+  href: string
+}
+
+/** The two ways to make candles with Mausam, shown under their own headings. Wording is a stand-in: replace with the real details. */
+export const experiences: Experience[] = [
+  {
+    title: 'Live Stations',
+    text: 'Live candle-making at stores and events. Guests design and decorate their own candle on the spot.',
+    image: '/images/workshops/live-station.webp',
+    alt: 'A "Come design your own candle" sign beside finished candles at a live station',
+    cta: 'Enquire about a station',
+    href: '/workshops',
+  },
+  {
+    title: 'Workshops',
+    text: 'Sit down with a small group and make candles together, guided by the atelier.',
+    image: '/images/workshops/group.webp',
+    alt: 'A group of guests holding the candles they made at a Mausam workshop',
+    cta: 'Book a workshop',
+    href: '/workshops',
+  },
+]
