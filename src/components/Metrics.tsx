@@ -3,7 +3,7 @@ import { homeMetrics } from '../content/homeProof'
 
 const COUNT_MS = 1600
 
-/** Counts from 0 to `value` once the number scrolls into view (jumps straight to it with reduced motion). */
+/** Counts from 0 to `value` once the number scrolls into view. Runs even with reduced motion (many phones set it via battery saver); it is a number changing in place, not movement. */
 function CountUp({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null)
   const [shown, setShown] = useState(0)
@@ -11,7 +11,6 @@ function CountUp({ value }: { value: number }) {
   useEffect(() => {
     const node = ref.current
     if (!node) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(value); return }
 
     let frame = 0
     const observer = new IntersectionObserver(([entry]) => {
@@ -24,7 +23,7 @@ function CountUp({ value }: { value: number }) {
         if (t < 1) frame = requestAnimationFrame(tick)
       }
       frame = requestAnimationFrame(tick)
-    }, { threshold: 0.6 })
+    }, { threshold: 0.3 })
     observer.observe(node)
     return () => { observer.disconnect(); cancelAnimationFrame(frame) }
   }, [value])
