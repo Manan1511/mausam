@@ -77,7 +77,7 @@ export default function Header({ onNavigateHome }: { onNavigateHome: () => void 
   const iconButton = 'inline-flex h-11 w-11 shrink-0 items-center justify-center text-ink transition-colors hover:text-maroon'
   return (
     <header className="sticky top-0 z-40 bg-cream text-ink">
-      <div className="relative mx-auto grid h-[72px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-3 sm:h-[80px] sm:px-8">
+      <div className="relative mx-auto grid h-[76px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-3 sm:h-[96px] sm:px-8">
         <div className="flex items-center">
           <button
             ref={menuButtonRef}
@@ -92,11 +92,8 @@ export default function Header({ onNavigateHome }: { onNavigateHome: () => void 
           </button>
         </div>
 
-        <a href="/" onClick={goHome} aria-label="Mausam Artwork home" className="flex flex-col items-center text-ink no-underline hover:text-ink">
-          <span className="font-serif text-[26px] font-medium leading-none tracking-[0.28em] sm:text-[34px]">MAUSAM</span>
-          <span className="mt-1.5 flex items-center gap-2 text-[9px] font-medium uppercase leading-none tracking-[0.42em] text-gold sm:text-[10px]">
-            <span aria-hidden="true" className="h-px w-5 bg-gold/70" />ARTWORK<span aria-hidden="true" className="h-px w-5 bg-gold/70" />
-          </span>
+        <a href="/" onClick={goHome} aria-label="Mausam Artwork home" className="flex items-center justify-center">
+          <img src="/images/logo-mark.webp" alt="" width="640" height="640" className="h-[68px] w-[68px] sm:h-[88px] sm:w-[88px]" />
         </a>
 
         <div className="flex items-center justify-end">

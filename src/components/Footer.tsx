@@ -78,9 +78,8 @@ export default function Footer() {
 
         <div className="grid gap-8 border-t border-border py-10 md:grid-cols-[1fr_1.3fr_1fr] md:items-center md:gap-0">
           <div className="text-center md:text-left">
-            <a href="/" onClick={(event) => { if (window.location.pathname === '/') { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) } }} className="inline-flex flex-col items-center text-ink hover:text-ink md:items-start">
-              <span className="font-serif text-4xl font-medium leading-none tracking-[0.26em]">MAUSAM</span>
-              <span className="mt-2 text-[11px] font-medium uppercase leading-none tracking-[0.5em] text-gold">ARTWORK</span>
+            <a href="/" onClick={(event) => { if (window.location.pathname === '/') { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) } }} aria-label="Mausam Artwork home" className="inline-flex">
+              <img src="/images/logo-mark.webp" alt="" width="640" height="640" loading="lazy" decoding="async" className="h-32 w-32" />
             </a>
           </div>
           <div className="md:border-l md:border-border md:px-10">
