@@ -313,6 +313,17 @@ export const productsByCategory: Record<ProductCategory, ProductItem[]> = {
       badge: 'Christmas',
       specs: {},
     },
+    {
+      id: 'candle-christmas-elf',
+      name: 'Elf Candle',
+      category: 'candles',
+      subtitle: 'Christmas Collection · Elf with a gold-dotted hat',
+      description: 'A hand-poured white elf candle with a curved hat dotted in gold, from the Christmas collection.',
+      price: `${DEFAULT_CURRENCY}399`,
+      image: '/images/christmas/elf.webp',
+      badge: 'Christmas',
+      specs: {},
+    },
   ],
   bouquets: [
     {
