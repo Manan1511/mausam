@@ -253,7 +253,7 @@ export const productsByCategory: Record<ProductCategory, ProductItem[]> = {
       category: 'candles',
       subtitle: 'Christmas Collection · Nutcracker with gold details',
       description: 'A hand-poured nutcracker candle with gold buttons and belt, from the Christmas collection.',
-      price: `${DEFAULT_CURRENCY}899`,
+      price: `${DEFAULT_CURRENCY}1,199`,
       image: '/images/christmas/nutcracker.webp',
       badge: 'Christmas',
       specs: {},
