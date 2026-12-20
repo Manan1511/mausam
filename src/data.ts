@@ -297,7 +297,7 @@ export const productsByCategory: Record<ProductCategory, ProductItem[]> = {
       category: 'candles',
       subtitle: 'Christmas Collection · Snowflake candle',
       description: 'A hand-poured white snowflake candle, from the Christmas collection.',
-      price: `${DEFAULT_CURRENCY}399`,
+      price: `${DEFAULT_CURRENCY}499`,
       image: '/images/christmas/snowflake-pine-tree.webp',
       badge: 'Christmas',
       specs: {},
