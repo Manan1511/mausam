@@ -264,7 +264,7 @@ export const productsByCategory: Record<ProductCategory, ProductItem[]> = {
       category: 'candles',
       subtitle: 'Christmas Collection · Reindeer with a bell',
       description: 'A hand-poured reindeer candle with a small bell, from the Christmas collection.',
-      price: `${DEFAULT_CURRENCY}499`,
+      price: `${DEFAULT_CURRENCY}599`,
       image: '/images/christmas/deer.webp',
       badge: 'Christmas',
       specs: {},
